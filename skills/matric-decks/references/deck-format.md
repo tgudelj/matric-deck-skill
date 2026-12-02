@@ -42,7 +42,17 @@ For an existing deck with nested resources, stage a copy, give conflicting basen
 
 Use real UUIDs for newly authored deck/page/control identities; the strings above explain the relationships. Page titles are not page IDs. Navigation points to the page ID. Each control has integer `X`, `Y`, `Width`, `Height` measured in grid cells, with a zero-based origin at the upper left. Keep controls inside `Cols` and `Rows`. Overlaps may be intentional for layered designs; the validator reports them as warnings.
 
-MATRIC officially supports at most **50 columns and 50 rows per page**, with both values positive integers. This maintainer-confirmed application limit applies to operational decks, inventories and templates. A larger page rendering successfully is not evidence of supported behavior: it can affect stability and especially performance. The helper rejects out-of-range pages during validation/packaging and rejects them before creating a new draft. Do not change imported page dimensions automatically merely to pass validation; plan a compact re-layout or resolve any grouping constraint with the user.
+The current MATRIC implementation supports at most **200 columns and 200 rows per page**, independently, with both values positive integers. The editor's page settings and native maximum-grid persistence check establish this limit; it supersedes the older 50/80 guidance. The helper rejects values outside 1–200 before creating a draft and during validation/packaging. Preserve valid imported grids, including 192×108, when changing bindings. More grid cells do not imply more usable touch targets. Older MATRIC targets need their own compatibility check.
+
+## Transparency controls
+
+`MCTransparency` is native, non-interactive artwork with `MCTransparencyConfig`. Its `ControlEvents` list is empty; put actions on separate buttons beside the display opening. The control still reserves an ordinary grid rectangle and follows normal editor collision rules. A transparent background on an ordinary button or page does not substitute for this control.
+
+Set `Config.BackgroundImage` to a bundled PNG or static SVG beside `deck2.json`. In the **Windows WPF client**, fully transparent pixels create window holes that reveal the application behind MATRIC. Partially transparent pixels leave the window intact. With no selected image, there is no hole. Other clients display the artwork without creating window holes; do not claim mobile/tablet cutout support from a valid package.
+
+`Config.ImageScaling` has two supported authoring choices: `fill` stretches artwork to the control rectangle and is the default for older configurations; `contain` fits the whole image proportionally at the top-left. Unused space in `contain` does not create holes. Preserve these settings and image bytes when editing an existing cutout. Normal resource validation, flat packaging and declared calculation resources apply.
+
+For an MFD overlay, preserve the transparency control and place actionable OSBs around its reserved rectangle. Transparency does not export DCS displays, position underlying simulator windows or provide simulator feedback. Keep each OSB's verified press/release actions on that button. The original synthetic [transparency example](../assets/transparency/deck2.json) demonstrates a static SVG frame without external dependencies; static validation cannot prove native window clipping or client hit-testing.
 
 ## Deck descriptions and companion guides
 

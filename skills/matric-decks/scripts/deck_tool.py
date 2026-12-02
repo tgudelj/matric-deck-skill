@@ -13,7 +13,7 @@ from pathlib import Path, PurePosixPath
 SKILL = Path(__file__).resolve().parents[1]
 CATALOG = json.loads((SKILL / "references/catalog.json").read_text(encoding="utf-8-sig"))
 ACTION_PREFIX = "EXM.MatricPro.Actions."
-MAX_PAGE_DIMENSION = 50
+MAX_PAGE_DIMENSION = 200
 
 
 def read_json(data):
@@ -334,6 +334,9 @@ def new_control(kind, text, x, y, width=1, height=1):
     """Copy exact runtime defaults, add a fresh identity and supply a readable native appearance."""
     control = copy.deepcopy(CATALOG["controls"][kind]["template"])
     control.update(Id=str(uuid.uuid4()), Name="", Text=text, X=x, Y=y, Width=width, Height=height)
+    if kind == "MCTransparency":
+        # Artwork-only controls retain the native transparent, event-free defaults.
+        return control
     appearance = dict(FontFace="text", TextSize=22, Padding=4, Halign="center", Valign="mid",
                       TextColor="#ffffff", TextColorActive="#ffffff", BackgroundColor="#263449", BackgroundColorActive="#4169e1")
     control["Config"].update({key: value for key, value in appearance.items() if key in control["Config"]})

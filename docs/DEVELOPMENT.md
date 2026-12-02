@@ -2,6 +2,20 @@
 
 Release and development entries are historical snapshots. Their version references and "unreleased" labels describe the status at the time each entry was written; see **Current state** for the current release.
 
+## Current grid and transparency compatibility (unreleased, 2026-11-21)
+
+Updated authoring, validation and CLI boundaries to integers 1–200 independently for columns and rows, replacing stale 50/80 limits. Evidence is the current MATRIC page editor's `maxDimension: 200` and its native maximum-grid persistence check. Existing valid 192×108 layouts no longer require resizing or an exception merely to add bindings. Synthetic boundary checks cover 200×200, 192×108, independent axes, beyond-edge controls and rejection before writing at 201.
+
+Refreshed the catalog from the clean MATRIC implementation commit `b6017de8c293dffb5ad6821a2049eb3dc95189d6`, using the identified x64 Release assembly SHA-256 `a4593395958b89acf94f40c545bb7150ef9d25db36c7f5357eb9a45a2ca31990`. The 22-control/36-action export includes native `MCTransparency` and current metadata changes; this does not claim full authoring workflows for newly cataloged integrations. The non-interactive helper preserves its native transparent defaults. Guidance and an original synthetic SVG example document Windows WPF-only window holes, fully versus partially transparent pixels, no-image behavior, fill/contain scaling, top-left containment and ordinary collision rectangles. Other clients display artwork without holes. Round-trip tests preserve the image and configuration and reject input events and missing resources.
+
+All 87 independent Python tests and eight Node tests pass. No MATRIC source, native binaries, live library or simulator configuration was changed. The skill remains in development at VERSION 0.6.3; no new release or installation was requested. Offline validation and inspected implementation establish authoring compatibility, not live window clipping, actual-device hit-testing or simulator operation.
+
+## Existing F-16 dual-MFD DBMM binding update (2026-11-21)
+
+A private ignored staged update binds the existing 40 left/right MFD OSBs with 80 literal press-1/release-0 mailbox actions. The supplied ID identifies a left transparency control within the actual deck; the containing deck, page and all control identities remain intact. Installed F-16C_50 JSON, definePushButton implementation, aircraft input down/up values and the installed Eagle Dynamics manual page 122 verify command semantics and clockwise numbering. A baseline comparison confirms unchanged 192×108 geometry, both transparency controls, every resource byte and all unrelated control configuration. Only button event lists, the empty command mailbox and the DBMM installation notice change.
+
+Staged and archived validation and DCS auditing pass without errors or warnings, including 80 valid commands. These bindings use no calculation scripts or telemetry dependencies. Delivery includes editable resources, a mapping CSV and an original-deck backup. No live-library write, import or action execution was performed. Native-client input, cancellation/release and shared-mailbox timing remain live acceptance items; generated user decks and discovery evidence stay outside the installable payload.
+
 ## Release 0.6.3 (2026-11-05)
 
 Ships the flight-simulator visual-design workflow: follow the user's chosen style or reference deck, compare a representative control before extending a visual family, preserve identifying hardware forms and completed artwork, and review appearance separately from bindings and live acceptance. The guidance applies to native controls and custom applets, including panels whose simulator mappings are deferred. The README now opens its examples with OBS, followed by F-16 ECM and CMDS prompts paired with the supplied result screenshots.

@@ -50,7 +50,9 @@ Applet helpers use standard-library Python. The starter runs directly in a brows
 
 ## Compatibility
 
-The bundled catalog covers deck format 3, with 21 native control definitions and 35 action definitions. The catalog records its MATRIC source commit and assembly hash; those are compatibility provenance, not this skill's version. Structural validation does not prove application shortcuts, target devices, external integrations or appearance on every screen.
+The bundled catalog covers deck format 3, with 22 native control definitions and 36 action definitions from the inspected build. Page dimensions support integers from 1 through 200 on each axis. The catalog records its MATRIC source commit and assembly hash; those are compatibility provenance, not this skill's version. Structural validation does not prove application shortcuts, target devices, external integrations or appearance on every screen. Catalog metadata alone does not establish a complete workflow for every integration.
+
+Native `MCTransparency` supports PNG or static-SVG artwork whose fully transparent areas become window holes in the Windows WPF client. It has no actions and retains its ordinary grid footprint. Other clients display the image without holes. `ImageScaling` supports stretched `fill` and proportional, top-left `contain`; unused containment space is not a hole. See [transparency controls](../skills/matric-decks/references/deck-format.md#transparency-controls) and the synthetic example for authoring and client limits.
 
 Stream Deck plugin support remains experimental. Opaque plugin configurations and resources need MATRIC-specific verification; plugin installations and global settings are not bundled. Existing MATRIC compatibility exclusions remain in effect. See [the skill instructions](../skills/matric-decks/SKILL.md).
 

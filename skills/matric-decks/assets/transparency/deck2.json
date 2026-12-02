@@ -1,0 +1,87 @@
+{
+  "Id": "e32745b9-c4d6-4722-b0c5-46b647815bab",
+  "Title": "Synthetic transparency example",
+  "Author": "",
+  "Description": "Original static SVG frame and actionless button. Window holes require the Windows WPF client; other clients show the artwork only.",
+  "DeckFileVersion": 3,
+  "DefaultPageId": "3c68f661-4d93-4f05-939c-f439705cab21",
+  "ReferencedUserVariables": [],
+  "Pages": [
+    {
+      "Id": "3c68f661-4d93-4f05-939c-f439705cab21",
+      "Title": "Frame",
+      "Cols": 20,
+      "Rows": 12,
+      "BackgroundColor": "#17232d",
+      "BackgroundImage": null,
+      "BackgroundSize": "cover",
+      "Controls": [
+        {
+          "Id": "6a36cc6e-c920-42d9-a294-df8388a285f9",
+          "Name": "Synthetic frame",
+          "Description": null,
+          "ControlTypeName": "EXM.MatricPro.Controls.MCTransparency",
+          "ControlConfigTypeName": "EXM.MatricPro.Controls.Config.MCTransparencyConfig",
+          "Text": "",
+          "Width": 8,
+          "Height": 8,
+          "X": 2,
+          "Y": 2,
+          "ControlEvents": [],
+          "Config": {
+            "ImageScaling": "fill",
+            "FontFace": null,
+            "TextSize": 0,
+            "Padding": 0,
+            "Halign": null,
+            "Valign": null,
+            "TextColor": null,
+            "TextColorActive": null,
+            "BackgroundColor": "transparent",
+            "BackgroundColorActive": "transparent",
+            "BackgroundImage": "frame.svg",
+            "BackgroundImageActive": null,
+            "AdditionalResources": {},
+            "LabelCustomCSS": null,
+            "LabelCustomCSSActive": null,
+            "ControlBindings": []
+          }
+        },
+        {
+          "Id": "c3730966-4ff8-45af-9f9c-4511698bd9b2",
+          "Name": "Actionless example button",
+          "Description": null,
+          "ControlTypeName": "EXM.MatricPro.Controls.MCButton",
+          "ControlConfigTypeName": "EXM.MatricPro.Controls.Config.MCButtonConfig",
+          "Text": "Example",
+          "Width": 5,
+          "Height": 2,
+          "X": 12,
+          "Y": 5,
+          "ControlEvents": [],
+          "Config": {
+            "AutoRepeat": false,
+            "AutoRepeatDelay": 1000,
+            "AutoRepeatInterval": 100,
+            "Toggle": false,
+            "FontFace": "text",
+            "TextSize": 22,
+            "Padding": 4,
+            "Halign": "center",
+            "Valign": "mid",
+            "TextColor": "#ffffff",
+            "TextColorActive": "#ffffff",
+            "BackgroundColor": "#263449",
+            "BackgroundColorActive": "#4169e1",
+            "BackgroundImage": null,
+            "BackgroundImageActive": null,
+            "AdditionalResources": {},
+            "LabelCustomCSS": null,
+            "LabelCustomCSSActive": null,
+            "ControlBindings": []
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -31,7 +31,7 @@ Read [the deck format](references/deck-format.md) before authoring. The importan
 
 For a new panel, choose the grid and controls to suit the task. For an existing deck, unpack a copy and preserve unrelated controls, metadata, assets, identities, and opaque settings. Keep its deck ID for an intended update; importing that ID replaces that installed deck. A separate new deck needs fresh deck/page/control IDs and remapped navigation. Plugin-owned resource identities need MATRIC's own copy/export handling.
 
-Keep every page within MATRIC's supported limit: integer `Cols` and `Rows` from 1 through 80, independently. Larger pages may render but are unsupported and can cause stability/performance issues; do not treat rendering or an older validator's acceptance as permission to exceed 80×80. If the requested grouping cannot fit after compact sizing, resolve the scope/layout constraint with the user rather than silently enlarging the page beyond that limit.
+Keep every page within the current MATRIC limit: integer `Cols` and `Rows` from 1 through 200, independently. The refreshed catalog targets the implementation supporting this limit; older targets need separate compatibility checks. Preserve valid existing grids such as 192×108 on binding-only updates. Grid resolution is not a control-count or physical touch-size recommendation. If the requested grouping cannot fit after compact sizing, resolve the scope/layout constraint with the user rather than exceeding 200×200.
 
 ## Use actual MATRIC definitions
 
@@ -46,6 +46,8 @@ python scripts/deck_tool.py catalog --action ActionHotkey
 The catalog was exported from MATRIC's C# definitions, not inferred from screenshots. Inspect the entries needed for this task instead of loading the entire catalog. They provide exact type names, defaults, event names, allowed actions, enum encodings, and key codes. Use [action recipes](references/action-recipes.md) for semantic details the catalog cannot infer.
 
 Prefer a native control that matches the interaction: a multi-position switch for a discrete selector, a rotary encoder for relative turning, and a rotary/slider for absolute input. Direct-selection buttons are appropriate when named choices or frequently used presets are easier to reach on the target screen; bind each choice to a verified command and, when available, actual-state feedback. Skin the native control with its own resources and verify its events and simulator/app feedback mapping; see [native selectors and rotary controls](references/action-recipes.md#native-selectors-and-rotary-controls).
+
+For PNG/static-SVG window openings, use native `MCTransparency`; read [transparency controls](references/deck-format.md#transparency-controls). It has no input events. Actual window holes require the Windows WPF client; other clients show the artwork without holes. Preserve existing cutouts when adding actions to neighboring MFD buttons.
 
 When native controls cannot satisfactorily express a requested interaction or visualization, use the advanced [custom applet workflow](references/custom-applets.md). It covers original HTML/CSS/JavaScript applets, manifests, variables/events, responsive input handling, manifest-aware deck checks and separate `.mapl` packaging. Prefer native controls for ordinary buttons/sliders/rotaries, including when only their appearance needs changing. Do not install an applet into the live library to test generation.
 
