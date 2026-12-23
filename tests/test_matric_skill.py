@@ -27,6 +27,13 @@ class AuthoringTests(unittest.TestCase):
     def setUp(self):
         self.deck, self.files = deck_tool.load_deck(SKILL / "assets/starter")
 
+    def test_http_calculation_configuration_uses_the_catalog(self):
+        control = self.deck["Pages"][0]["Controls"][0]
+        control["ControlEvents"] = [{"Name": "release", "Actions": [
+            deck_tool.action("ActionExecHttp", Method="GET", Url="http://127.0.0.1/status",
+                             CalculateRequestFunction="return request;")]}]
+        self.assertEqual(deck_tool.validate(self.deck, self.files)["errors"], [])
+
     def test_starter_and_archive_round_trip(self):
         self.assertEqual(deck_tool.validate(self.deck, self.files), {"errors": [], "warnings": []})
         with tempfile.TemporaryDirectory(prefix="matric-skill-test-") as temp:

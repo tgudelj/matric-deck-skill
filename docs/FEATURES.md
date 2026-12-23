@@ -2,7 +2,7 @@
 
 This guide describes the published v0.7.0 skill. AI authoring instructions and detailed workflows live in [the installable skill](../skills/matric-decks/SKILL.md).
 
-The development skill additionally includes the [StarDeck workflow](../skills/matric-decks/references/star-deck.md) described below; it has not yet been published in a new release.
+The development skill additionally includes the [StarDeck workflow](../skills/matric-decks/references/star-deck.md) and [native MCP authoring](../skills/matric-decks/references/mcp.md) described below; these additions have not yet been published in a new release.
 
 ## Setup, handover and revision checks
 
@@ -28,6 +28,12 @@ The same skill supports Digital Combat Simulator panels through DCS-BIOS and DCS
 Use the matric-decks skill to build an F-16C ICP panel using my installed
 DCS-BIOS definitions, with simulator feedback and a DBMM output checklist.
 ```
+
+## Native MCP authoring (development)
+
+Build controls using MATRIC's configured MCP connections and discovered tool contracts. The portable helper inventories saved connection metadata without exposing credentials or calling tools, creates a synthetic teaching example, and supplies MCP checks through normal deck validation. Checks cover independent action identities, connection requirements, argument pointers, typed literals, dispatch policies, timing bounds and output-name conflicts. Full JSON Schema, calculations, authentication and live tool behavior still require the appropriate MATRIC checks. Deck handovers identify the local connection-mapping dependency. See [MCP connections and tool actions](../skills/matric-decks/references/mcp.md).
+
+The repository packager uses an explicit portable-file manifest, so unfinished or private local files are not included merely because they sit under the skill directory. Installed helpers remain standard-library Python and do not require Git, a MATRIC checkout or binaries.
 
 ## Star Citizen with StarDeck (development)
 

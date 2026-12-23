@@ -6,6 +6,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest import mock
 import zipfile
 from pathlib import Path
 
@@ -16,6 +17,52 @@ spec.loader.exec_module(packager)
 
 
 class PackagingTests(unittest.TestCase):
+    def test_manifest_excludes_unlisted_local_files_and_rejects_invalid_entries(self):
+        with tempfile.TemporaryDirectory(prefix="matric-manifest-test-") as temp:
+            root = Path(temp)
+            skill = root / "skills/matric-decks"
+            skill.mkdir(parents=True)
+            (root / "VERSION").write_text("0.0.0", encoding="utf-8")
+            (root / "LICENSE").write_text("synthetic license", encoding="utf-8")
+            (skill / "LICENSE.txt").write_bytes((root / "LICENSE").read_bytes())
+            (skill / "SKILL.md").write_text("synthetic skill", encoding="utf-8")
+            (skill / "local-settings.json").write_text('{"synthetic_private_setting": true}', encoding="utf-8")
+            manifest = root / "payload.txt"
+            required = "SKILL.md\nLICENSE.txt\n"
+            manifest.write_text(required, encoding="utf-8")
+            with mock.patch.multiple(packager, ROOT=root, SKILL=skill, MANIFEST=manifest):
+                archive, _ = packager.package(root / "release")
+                with zipfile.ZipFile(archive) as zipped:
+                    self.assertEqual(set(zipped.namelist()), {"matric-decks/SKILL.md", "matric-decks/LICENSE.txt"})
+                for entry in ("../outside.txt", "/absolute.txt", "scripts//helper.py", "C:/outside.txt", "SKILL.md", "skill.md", "missing.py"):
+                    with self.subTest(entry=entry):
+                        manifest.write_text(required + entry + "\n", encoding="utf-8")
+                        with self.assertRaises(ValueError):
+                            packager.package(root / "invalid-release")
+                        self.assertFalse((root / "invalid-release").exists())
+
+    def test_packaged_mcp_example_runs_without_repository_or_native_application(self):
+        with tempfile.TemporaryDirectory(prefix="matric-mcp-package-") as temp:
+            root = Path(temp)
+            archive, _ = packager.package(root / "release")
+            with zipfile.ZipFile(archive) as zipped:
+                zipped.extractall(root / "installed")
+            skill = root / "installed/matric-decks"
+            generated = subprocess.run([sys.executable, "-B", str(skill / "scripts/mcp_tool.py"), "example", "--output", str(root / "teaching")],
+                                       cwd=root, capture_output=True, text=True)
+            self.assertEqual(generated.returncode, 0, generated.stderr)
+            package = root / "Teaching.deck"
+            for arguments in (("pack", str(root / "teaching/deck"), "--output", str(package)), ("validate", str(package))):
+                result = subprocess.run([sys.executable, "-B", str(skill / "scripts/deck_tool.py"), *arguments],
+                                        cwd=root, capture_output=True, text=True)
+                self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+            result = subprocess.run([sys.executable, "-B", str(skill / "scripts/workflow_tool.py"), "handover", str(package), "--format", "json"],
+                                    cwd=root, capture_output=True, text=True)
+            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+            report = json.loads(result.stdout)
+            self.assertTrue(any(item["id"] == "mcp" for item in report["dependencies"]))
+            self.assertEqual(report["checks"]["live_application"]["status"], "not_recorded")
+
     def test_workflow_commands_run_from_the_installed_payload_without_repository(self):
         with tempfile.TemporaryDirectory(prefix="matric-workflow-package-") as temp:
             root = Path(temp)

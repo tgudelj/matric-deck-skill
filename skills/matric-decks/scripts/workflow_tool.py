@@ -255,6 +255,8 @@ def dependencies(control):
                 add("local_target", "Check that the selected app or audio device is available on your PC.")
             if kind == "ActionExecHttp":
                 add("http", "Check the service address, sign-in settings and HTTP support in your MATRIC build.")
+            if kind == "ActionMcp":
+                add("mcp", "Map this deck's MCP connections to configured local profiles, review the discovered tools and check their feedback.")
             if kind == "ActionLoadDeck":
                 add("external_deck", "Install the other deck that this control opens.")
             if kind == "ActionStreamDeckContainer":

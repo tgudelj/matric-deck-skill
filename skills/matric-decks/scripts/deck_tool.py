@@ -2,6 +2,7 @@
 """Inspect, validate and package offline MATRIC decks using only Python's standard library."""
 import argparse
 import copy
+import importlib.util
 import json
 import math
 import re
@@ -14,6 +15,11 @@ SKILL = Path(__file__).resolve().parents[1]
 CATALOG = json.loads((SKILL / "references/catalog.json").read_text(encoding="utf-8-sig"))
 ACTION_PREFIX = "EXM.MatricPro.Actions."
 MAX_PAGE_DIMENSION = 200
+
+# Resolve the concrete sibling helper even when callers load this file through importlib.
+_mcp_spec = importlib.util.spec_from_file_location("matric_deck_mcp", SKILL / "scripts/mcp_tool.py")
+mcp_tool = importlib.util.module_from_spec(_mcp_spec)
+_mcp_spec.loader.exec_module(mcp_tool)
 
 
 def read_json(data):
@@ -237,6 +243,11 @@ def validate(deck, files, applets=None):
             else:
                 check_fields(config, definition["properties"], loc + ".Config", errors)
                 resources(config, loc + ".Config", definition["properties"])
+                bindings = config.get("ControlBindings")
+                for bi, binding in enumerate(bindings if isinstance(bindings, list) else []):
+                    if isinstance(binding, dict) and not any(isinstance(binding.get(key), str) and binding[key].strip()
+                                                              for key in ("VariableName", "Transform")):
+                        errors.append(f"{loc}.Config.ControlBindings[{bi}]: select a trigger variable or function body")
                 if config.get("FontFace") not in (None, "text", "icon"):
                     warnings.append(f"{loc}: custom font must be installed separately")
                 if control.get("ControlTypeName", "").endswith(".MCCustom"):
@@ -327,6 +338,7 @@ def validate(deck, files, applets=None):
     for target, loc in navigation:
         if not isinstance(target, str) or target not in page_ids:
             errors.append(f"{loc}: TargetPageId does not identify a page")
+    mcp_tool.validate_mcp(deck, errors, warnings)
     return {"errors": errors, "warnings": list(dict.fromkeys(warnings))}
 
 
@@ -364,8 +376,9 @@ def action_metadata(name):
 def action(name, **values):
     """Create an action from the bundled template without guessing its serialized field names."""
     result = copy.deepcopy(action_metadata(name)["template"])
-    if "StreamDeckInstanceId" in result:
-        result["StreamDeckInstanceId"] = uuid.uuid4().hex
+    for field in ("StreamDeckInstanceId", "McpInstanceId"):
+        if field in result:
+            result[field] = uuid.uuid4().hex
     result.update(values)
     return result
 

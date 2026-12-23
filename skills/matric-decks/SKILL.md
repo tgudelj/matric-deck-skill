@@ -1,7 +1,7 @@
 ---
 name: matric-decks
 license: MIT
-description: Create, inspect, or edit MATRIC control decks and produce importable .deck packages without using the editor. Use for MATRIC layouts, action bindings, resources, custom applets, OBS, DCS-BIOS/DBMM, Star Citizen/StarDeck integration, and simulator/game input panels (flight, space, trucking, farming and racing).
+description: Create, inspect, or edit MATRIC control decks and produce importable .deck packages without using the editor. Use for MATRIC layouts, action bindings, resources, custom applets, MCP tool actions, OBS, DCS-BIOS/DBMM, Star Citizen/StarDeck integration, and simulator/game input panels (flight, space, trucking, farming and racing).
 ---
 
 # MATRIC deck authoring
@@ -100,6 +100,10 @@ Before delivering a new or revised illustrated deck, inspect its control resourc
 ## Calculated control feedback
 
 For variable-driven text, colors, state or artwork, read [property bindings and automatic dependencies](references/deck-format.md#property-bindings-and-automatic-dependencies). Save the calculation's function body with an explicit `return`; it receives `value, variables, resources`. A calculation can omit `VariableName` and follow the variables it reads automatically; without a selected trigger, `value` is undefined. Provide explicit missing/stale states and keep display calculations separate from actions. Declare dynamically selected files in `Config.AdditionalResources`, reference them through `resources["key"]`, and package them beside `deck2.json`; see [additional calculation resources](references/deck-format.md#additional-calculation-resources) for examples and target-build requirements. Offline validation does not execute calculations or prove live feedback.
+
+## MCP-backed controls
+
+For application panels, check relevant existing MATRIC MCP connections with `python scripts/mcp_tool.py inventory` when local configuration is available. Read [MCP connections and tool actions](references/mcp.md) for private discovery, integration choice, exact tool schemas, typed arguments and returned-data feedback. Prefer verified configured capabilities when the integration choice is open; honor an explicit hotkey choice. Saved profiles do not establish live readiness or available tools. Use `ActionMcp` with a discovered tool contract and derive portable connection requirements with `mcp_tool.requirements`; keep local profiles and credentials outside decks. New action occurrences need independent identities. Tool calls run asynchronously and do not delay subsequent actions; feedback requires a verified returned-data contract. The helpers do not connect to servers or invoke tools.
 
 ## HTTP-backed controls and dashboards
 

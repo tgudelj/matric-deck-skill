@@ -28,6 +28,13 @@ internal static class ExportMatricCatalog {
         else if (type == typeof(bool)) result["type"] = "boolean";
         else if (new[] { typeof(int), typeof(long), typeof(short), typeof(byte), typeof(uint), typeof(ushort), typeof(ulong) }.Contains(type)) result["type"] = "integer";
         else if (new[] { typeof(float), typeof(double), typeof(decimal) }.Contains(type)) result["type"] = "number";
+        else if (typeof(JObject).IsAssignableFrom(type)) {
+            result["type"] = "object";
+            result["additionalProperties"] = new JObject { ["nullable"] = true, ["type"] = "any" };
+        } else if (typeof(JArray).IsAssignableFrom(type)) {
+            result["type"] = "array";
+            result["items"] = new JObject { ["nullable"] = true, ["type"] = "any" };
+        } else if (typeof(JToken).IsAssignableFrom(type)) result["type"] = "any";
         else if (type.IsGenericType && type.GetGenericTypeDefinition() == typeof(List<>)) {
             result["type"] = "array";
             result["items"] = Describe(type.GetGenericArguments()[0], null, depth + 1);

@@ -80,7 +80,7 @@ For an applet dashboard, declare a deliberate refresh event allowing runtime act
 
 Do not embed credentials in distributable decks or scripts. Server variables are not established secret storage and may be exposed to applets/clients or exports; require a reviewed local credential setup for authenticated requests.
 
-Evidence: read-only inspection of the target MATRIC checkout's `ActionExecHttp.cs`, `ActionExecHttpConfig.cs`, `BAHTTP.vue` and `HttpActionCheck.cs`. The bundled catalog predates `CalculateRequestFunction`; do not silently modify its provenance or treat structural validation as proof of this field's support. Verify the target build (or refresh the catalog from an explicitly supplied build) before relying on this newer capability. No live HTTP action was executed for this documentation update.
+Evidence: read-only inspection of the target MATRIC checkout's `ActionExecHttp.cs`, `ActionExecHttpConfig.cs`, `BAHTTP.vue` and `HttpActionCheck.cs`. The refreshed catalog includes `CalculateRequestFunction`; its source commit and assembly hash identify the inspected build. Verify the intended target build before relying on this capability; structural validation does not execute calculations or HTTP requests. No live HTTP action was executed for this documentation update.
 
 ## Experimental Stream Deck plugins
 

@@ -42,6 +42,19 @@ class AdditionalResourceTests(unittest.TestCase):
         self.assertEqual(schema["type"], "object")
         self.assertEqual(schema["additionalProperties"]["type"], "string")
 
+    def test_property_binding_requires_a_trigger_or_calculation(self):
+        for binding in ({"PropertyPath": "Text", "VariableName": "known_value", "Transform": None},
+                        {"PropertyPath": "Text", "VariableName": None, "Transform": "return variables.known_value;"},
+                        {"PropertyPath": "Text", "Transform": "return 0;"}):
+            self.control["Config"]["ControlBindings"] = [binding]
+            self.assertFalse(tool.validate(self.deck, self.files)["errors"])
+        for binding in ({"PropertyPath": "Text"},
+                        {"PropertyPath": "Text", "VariableName": None, "Transform": ""},
+                        {"PropertyPath": "Text", "VariableName": " ", "Transform": "\n"}):
+            with self.subTest(binding=binding):
+                self.control["Config"]["ControlBindings"] = [binding]
+                self.assertTrue(any("trigger variable or function" in item for item in tool.validate(self.deck, self.files)["errors"]))
+
 
 if __name__ == "__main__":
     unittest.main()

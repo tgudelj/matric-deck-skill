@@ -1,7 +1,7 @@
 {
   "deck_file_version": 3,
-  "source_commit": "b6017de8c293dffb5ad6821a2049eb3dc95189d6",
-  "assembly_sha256": "a4593395958b89acf94f40c545bb7150ef9d25db36c7f5357eb9a45a2ca31990",
+  "source_commit": "d252bcbe771fd2d50dd485856d90e32b75ec2097",
+  "assembly_sha256": "7988629963399dc5f981c7104ed36213f304c7ca317012729a598a9d0d682d5c",
   "controls": {
     "MCButton": {
       "name": "Button",
@@ -25,6 +25,7 @@
           "Toggle": false,
           "FontFace": null,
           "TextSize": 0,
+          "TextSizeActive": null,
           "Padding": 0,
           "Halign": null,
           "Valign": null,
@@ -387,6 +388,10 @@
           "nullable": false,
           "type": "integer"
         },
+        "TextSizeActive": {
+          "nullable": true,
+          "type": "integer"
+        },
         "Toggle": {
           "nullable": false,
           "type": "boolean"
@@ -421,6 +426,7 @@
           "RateLimit": 2,
           "FontFace": null,
           "TextSize": 0,
+          "TextSizeActive": null,
           "Padding": 0,
           "Halign": null,
           "Valign": null,
@@ -588,6 +594,10 @@
           "nullable": false,
           "type": "integer"
         },
+        "TextSizeActive": {
+          "nullable": true,
+          "type": "integer"
+        },
         "Valign": {
           "nullable": true,
           "type": "string"
@@ -616,6 +626,7 @@
           "AppletParams": {},
           "FontFace": null,
           "TextSize": 0,
+          "TextSizeActive": null,
           "Padding": 0,
           "Halign": null,
           "Valign": null,
@@ -719,6 +730,10 @@
           "nullable": false,
           "type": "integer"
         },
+        "TextSizeActive": {
+          "nullable": true,
+          "type": "integer"
+        },
         "Valign": {
           "nullable": true,
           "type": "string"
@@ -765,6 +780,7 @@
           "ConstrainOverlayToMirror": false,
           "FontFace": null,
           "TextSize": 0,
+          "TextSizeActive": null,
           "Padding": 0,
           "Halign": null,
           "Valign": null,
@@ -930,6 +946,10 @@
           "nullable": false,
           "type": "integer"
         },
+        "TextSizeActive": {
+          "nullable": true,
+          "type": "integer"
+        },
         "Top": {
           "nullable": false,
           "type": "integer"
@@ -979,6 +999,7 @@
           "SwitchOrientation": "automatic",
           "FontFace": null,
           "TextSize": 0,
+          "TextSizeActive": null,
           "Padding": 0,
           "Halign": null,
           "Valign": null,
@@ -3253,6 +3274,10 @@
           "nullable": false,
           "type": "integer"
         },
+        "TextSizeActive": {
+          "nullable": true,
+          "type": "integer"
+        },
         "Valign": {
           "nullable": true,
           "type": "string"
@@ -3280,6 +3305,7 @@
           "SwitchOrientation": "automatic",
           "FontFace": null,
           "TextSize": 0,
+          "TextSizeActive": null,
           "Padding": 0,
           "Halign": null,
           "Valign": null,
@@ -6376,6 +6402,10 @@
           "nullable": false,
           "type": "integer"
         },
+        "TextSizeActive": {
+          "nullable": true,
+          "type": "integer"
+        },
         "Valign": {
           "nullable": true,
           "type": "string"
@@ -6403,6 +6433,7 @@
           "SwitchOrientation": "automatic",
           "FontFace": null,
           "TextSize": 0,
+          "TextSizeActive": null,
           "Padding": 0,
           "Halign": null,
           "Valign": null,
@@ -7855,6 +7886,10 @@
           "nullable": false,
           "type": "integer"
         },
+        "TextSizeActive": {
+          "nullable": true,
+          "type": "integer"
+        },
         "Valign": {
           "nullable": true,
           "type": "string"
@@ -7882,6 +7917,7 @@
           "SwitchOrientation": "automatic",
           "FontFace": null,
           "TextSize": 0,
+          "TextSizeActive": null,
           "Padding": 0,
           "Halign": null,
           "Valign": null,
@@ -9060,6 +9096,10 @@
           "nullable": false,
           "type": "integer"
         },
+        "TextSizeActive": {
+          "nullable": true,
+          "type": "integer"
+        },
         "Valign": {
           "nullable": true,
           "type": "string"
@@ -9144,6 +9184,7 @@
           "SwitchOrientation": "automatic",
           "FontFace": null,
           "TextSize": 0,
+          "TextSizeActive": null,
           "Padding": 0,
           "Halign": null,
           "Valign": null,
@@ -11692,6 +11733,10 @@
           "nullable": false,
           "type": "integer"
         },
+        "TextSizeActive": {
+          "nullable": true,
+          "type": "integer"
+        },
         "Valign": {
           "nullable": true,
           "type": "string"
@@ -11733,6 +11778,7 @@
           "MaskImageActive": null,
           "FontFace": null,
           "TextSize": 0,
+          "TextSizeActive": null,
           "Padding": 0,
           "Halign": null,
           "Valign": null,
@@ -12167,6 +12213,10 @@
           "nullable": false,
           "type": "integer"
         },
+        "TextSizeActive": {
+          "nullable": true,
+          "type": "integer"
+        },
         "Toggle": {
           "nullable": false,
           "type": "boolean"
@@ -12215,6 +12265,7 @@
           "DialSize": 0,
           "FontFace": null,
           "TextSize": 0,
+          "TextSizeActive": null,
           "Padding": 0,
           "Halign": null,
           "Valign": null,
@@ -12813,6 +12864,10 @@
           "nullable": false,
           "type": "integer"
         },
+        "TextSizeActive": {
+          "nullable": true,
+          "type": "integer"
+        },
         "Ticks": {
           "nullable": false,
           "type": "integer"
@@ -12848,6 +12903,7 @@
           "SwitchOrientation": "automatic",
           "FontFace": null,
           "TextSize": 0,
+          "TextSizeActive": null,
           "Padding": 0,
           "Halign": null,
           "Valign": null,
@@ -14848,6 +14904,10 @@
           "nullable": false,
           "type": "integer"
         },
+        "TextSizeActive": {
+          "nullable": true,
+          "type": "integer"
+        },
         "Valign": {
           "nullable": true,
           "type": "string"
@@ -14875,6 +14935,7 @@
           "SwitchOrientation": "automatic",
           "FontFace": null,
           "TextSize": 0,
+          "TextSizeActive": null,
           "Padding": 0,
           "Halign": null,
           "Valign": null,
@@ -16601,6 +16662,10 @@
           "nullable": false,
           "type": "integer"
         },
+        "TextSizeActive": {
+          "nullable": true,
+          "type": "integer"
+        },
         "Valign": {
           "nullable": true,
           "type": "string"
@@ -16644,6 +16709,7 @@
           "SendValueAfterInteractionEnd": true,
           "FontFace": null,
           "TextSize": 0,
+          "TextSizeActive": null,
           "Padding": 0,
           "Halign": null,
           "Valign": null,
@@ -16800,6 +16866,10 @@
           "nullable": false,
           "type": "integer"
         },
+        "TextSizeActive": {
+          "nullable": true,
+          "type": "integer"
+        },
         "ThumbHeight": {
           "nullable": false,
           "type": "integer"
@@ -16875,6 +16945,7 @@
           "SwitchOrientation": "automatic",
           "FontFace": null,
           "TextSize": 0,
+          "TextSizeActive": null,
           "Padding": 0,
           "Halign": null,
           "Valign": null,
@@ -19697,6 +19768,10 @@
           "nullable": false,
           "type": "integer"
         },
+        "TextSizeActive": {
+          "nullable": true,
+          "type": "integer"
+        },
         "Valign": {
           "nullable": true,
           "type": "string"
@@ -19724,6 +19799,7 @@
           "SwitchOrientation": "automatic",
           "FontFace": null,
           "TextSize": 0,
+          "TextSizeActive": null,
           "Padding": 0,
           "Halign": null,
           "Valign": null,
@@ -20628,6 +20704,10 @@
           "nullable": false,
           "type": "integer"
         },
+        "TextSizeActive": {
+          "nullable": true,
+          "type": "integer"
+        },
         "Valign": {
           "nullable": true,
           "type": "string"
@@ -20655,6 +20735,7 @@
           "InvertScrollDirection": false,
           "FontFace": null,
           "TextSize": 0,
+          "TextSizeActive": null,
           "Padding": 0,
           "Halign": null,
           "Valign": null,
@@ -20770,6 +20851,10 @@
           "nullable": false,
           "type": "integer"
         },
+        "TextSizeActive": {
+          "nullable": true,
+          "type": "integer"
+        },
         "Valign": {
           "nullable": true,
           "type": "string"
@@ -20795,6 +20880,7 @@
           "ImageScaling": "fill",
           "FontFace": null,
           "TextSize": 0,
+          "TextSizeActive": null,
           "Padding": 0,
           "Halign": null,
           "Valign": null,
@@ -20894,6 +20980,10 @@
           "nullable": false,
           "type": "integer"
         },
+        "TextSizeActive": {
+          "nullable": true,
+          "type": "integer"
+        },
         "Valign": {
           "nullable": true,
           "type": "string"
@@ -20921,6 +21011,7 @@
           "SwitchOrientation": "automatic",
           "FontFace": null,
           "TextSize": 0,
+          "TextSizeActive": null,
           "Padding": 0,
           "Halign": null,
           "Valign": null,
@@ -24291,6 +24382,10 @@
           "nullable": false,
           "type": "integer"
         },
+        "TextSizeActive": {
+          "nullable": true,
+          "type": "integer"
+        },
         "Valign": {
           "nullable": true,
           "type": "string"
@@ -24318,6 +24413,7 @@
           "SwitchOrientation": "automatic",
           "FontFace": null,
           "TextSize": 0,
+          "TextSizeActive": null,
           "Padding": 0,
           "Halign": null,
           "Valign": null,
@@ -24948,6 +25044,10 @@
           "nullable": false,
           "type": "integer"
         },
+        "TextSizeActive": {
+          "nullable": true,
+          "type": "integer"
+        },
         "Valign": {
           "nullable": true,
           "type": "string"
@@ -24976,6 +25076,7 @@
           "XYSticker": false,
           "FontFace": null,
           "TextSize": 0,
+          "TextSizeActive": null,
           "Padding": 0,
           "Halign": null,
           "Valign": null,
@@ -25089,6 +25190,10 @@
         },
         "TextSize": {
           "nullable": false,
+          "type": "integer"
+        },
+        "TextSizeActive": {
+          "nullable": true,
           "type": "integer"
         },
         "Valign": {
@@ -25239,7 +25344,7 @@
         "CalculateRequestFunction": null,
         "ActionTypeName": "EXM.MatricPro.Actions.ActionExecHttp",
         "Headers": {},
-        "HttpInstanceId": "2eb17596a8024a7388774b118ef51f21",
+        "HttpInstanceId": "2a53b632d64940dbb986fcf7296c0d12",
         "PublishText": false,
         "PublishJson": false,
         "TextVariableName": null,
@@ -25445,7 +25550,7 @@
       "template": {
         "ActionTypeName": "EXM.MatricPro.Actions.ActionMcp",
         "ConfigVersion": 1,
-        "McpInstanceId": "c1d4c769cf6a4c54baf542e0f6471f9a",
+        "McpInstanceId": "35ff8932e9cc466db82b69c097d18d46",
         "ConnectionKey": null,
         "ConnectionName": null,
         "ToolName": null,
@@ -25534,1699 +25639,9 @@
         "Arguments": {
           "nullable": true,
           "type": "object",
-          "properties": {
-            "Next": {
-              "nullable": true,
-              "type": "object",
-              "properties": {
-                "Next": {
-                  "nullable": true,
-                  "type": "object",
-                  "properties": {
-                    "Next": {
-                      "nullable": true,
-                      "type": "object",
-                      "properties": {
-                        "Next": {
-                          "nullable": true,
-                          "type": "object",
-                          "properties": {
-                            "Next": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Parent": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Previous": {
-                              "nullable": true,
-                              "type": "any"
-                            }
-                          }
-                        },
-                        "Parent": {
-                          "nullable": true,
-                          "type": "object",
-                          "properties": {
-                            "Next": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Parent": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Previous": {
-                              "nullable": true,
-                              "type": "any"
-                            }
-                          }
-                        },
-                        "Previous": {
-                          "nullable": true,
-                          "type": "object",
-                          "properties": {
-                            "Next": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Parent": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Previous": {
-                              "nullable": true,
-                              "type": "any"
-                            }
-                          }
-                        }
-                      }
-                    },
-                    "Parent": {
-                      "nullable": true,
-                      "type": "object",
-                      "properties": {
-                        "Next": {
-                          "nullable": true,
-                          "type": "object",
-                          "properties": {
-                            "Next": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Parent": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Previous": {
-                              "nullable": true,
-                              "type": "any"
-                            }
-                          }
-                        },
-                        "Parent": {
-                          "nullable": true,
-                          "type": "object",
-                          "properties": {
-                            "Next": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Parent": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Previous": {
-                              "nullable": true,
-                              "type": "any"
-                            }
-                          }
-                        },
-                        "Previous": {
-                          "nullable": true,
-                          "type": "object",
-                          "properties": {
-                            "Next": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Parent": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Previous": {
-                              "nullable": true,
-                              "type": "any"
-                            }
-                          }
-                        }
-                      }
-                    },
-                    "Previous": {
-                      "nullable": true,
-                      "type": "object",
-                      "properties": {
-                        "Next": {
-                          "nullable": true,
-                          "type": "object",
-                          "properties": {
-                            "Next": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Parent": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Previous": {
-                              "nullable": true,
-                              "type": "any"
-                            }
-                          }
-                        },
-                        "Parent": {
-                          "nullable": true,
-                          "type": "object",
-                          "properties": {
-                            "Next": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Parent": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Previous": {
-                              "nullable": true,
-                              "type": "any"
-                            }
-                          }
-                        },
-                        "Previous": {
-                          "nullable": true,
-                          "type": "object",
-                          "properties": {
-                            "Next": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Parent": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Previous": {
-                              "nullable": true,
-                              "type": "any"
-                            }
-                          }
-                        }
-                      }
-                    }
-                  }
-                },
-                "Parent": {
-                  "nullable": true,
-                  "type": "object",
-                  "properties": {
-                    "Next": {
-                      "nullable": true,
-                      "type": "object",
-                      "properties": {
-                        "Next": {
-                          "nullable": true,
-                          "type": "object",
-                          "properties": {
-                            "Next": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Parent": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Previous": {
-                              "nullable": true,
-                              "type": "any"
-                            }
-                          }
-                        },
-                        "Parent": {
-                          "nullable": true,
-                          "type": "object",
-                          "properties": {
-                            "Next": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Parent": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Previous": {
-                              "nullable": true,
-                              "type": "any"
-                            }
-                          }
-                        },
-                        "Previous": {
-                          "nullable": true,
-                          "type": "object",
-                          "properties": {
-                            "Next": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Parent": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Previous": {
-                              "nullable": true,
-                              "type": "any"
-                            }
-                          }
-                        }
-                      }
-                    },
-                    "Parent": {
-                      "nullable": true,
-                      "type": "object",
-                      "properties": {
-                        "Next": {
-                          "nullable": true,
-                          "type": "object",
-                          "properties": {
-                            "Next": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Parent": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Previous": {
-                              "nullable": true,
-                              "type": "any"
-                            }
-                          }
-                        },
-                        "Parent": {
-                          "nullable": true,
-                          "type": "object",
-                          "properties": {
-                            "Next": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Parent": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Previous": {
-                              "nullable": true,
-                              "type": "any"
-                            }
-                          }
-                        },
-                        "Previous": {
-                          "nullable": true,
-                          "type": "object",
-                          "properties": {
-                            "Next": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Parent": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Previous": {
-                              "nullable": true,
-                              "type": "any"
-                            }
-                          }
-                        }
-                      }
-                    },
-                    "Previous": {
-                      "nullable": true,
-                      "type": "object",
-                      "properties": {
-                        "Next": {
-                          "nullable": true,
-                          "type": "object",
-                          "properties": {
-                            "Next": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Parent": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Previous": {
-                              "nullable": true,
-                              "type": "any"
-                            }
-                          }
-                        },
-                        "Parent": {
-                          "nullable": true,
-                          "type": "object",
-                          "properties": {
-                            "Next": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Parent": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Previous": {
-                              "nullable": true,
-                              "type": "any"
-                            }
-                          }
-                        },
-                        "Previous": {
-                          "nullable": true,
-                          "type": "object",
-                          "properties": {
-                            "Next": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Parent": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Previous": {
-                              "nullable": true,
-                              "type": "any"
-                            }
-                          }
-                        }
-                      }
-                    }
-                  }
-                },
-                "Previous": {
-                  "nullable": true,
-                  "type": "object",
-                  "properties": {
-                    "Next": {
-                      "nullable": true,
-                      "type": "object",
-                      "properties": {
-                        "Next": {
-                          "nullable": true,
-                          "type": "object",
-                          "properties": {
-                            "Next": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Parent": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Previous": {
-                              "nullable": true,
-                              "type": "any"
-                            }
-                          }
-                        },
-                        "Parent": {
-                          "nullable": true,
-                          "type": "object",
-                          "properties": {
-                            "Next": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Parent": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Previous": {
-                              "nullable": true,
-                              "type": "any"
-                            }
-                          }
-                        },
-                        "Previous": {
-                          "nullable": true,
-                          "type": "object",
-                          "properties": {
-                            "Next": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Parent": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Previous": {
-                              "nullable": true,
-                              "type": "any"
-                            }
-                          }
-                        }
-                      }
-                    },
-                    "Parent": {
-                      "nullable": true,
-                      "type": "object",
-                      "properties": {
-                        "Next": {
-                          "nullable": true,
-                          "type": "object",
-                          "properties": {
-                            "Next": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Parent": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Previous": {
-                              "nullable": true,
-                              "type": "any"
-                            }
-                          }
-                        },
-                        "Parent": {
-                          "nullable": true,
-                          "type": "object",
-                          "properties": {
-                            "Next": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Parent": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Previous": {
-                              "nullable": true,
-                              "type": "any"
-                            }
-                          }
-                        },
-                        "Previous": {
-                          "nullable": true,
-                          "type": "object",
-                          "properties": {
-                            "Next": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Parent": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Previous": {
-                              "nullable": true,
-                              "type": "any"
-                            }
-                          }
-                        }
-                      }
-                    },
-                    "Previous": {
-                      "nullable": true,
-                      "type": "object",
-                      "properties": {
-                        "Next": {
-                          "nullable": true,
-                          "type": "object",
-                          "properties": {
-                            "Next": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Parent": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Previous": {
-                              "nullable": true,
-                              "type": "any"
-                            }
-                          }
-                        },
-                        "Parent": {
-                          "nullable": true,
-                          "type": "object",
-                          "properties": {
-                            "Next": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Parent": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Previous": {
-                              "nullable": true,
-                              "type": "any"
-                            }
-                          }
-                        },
-                        "Previous": {
-                          "nullable": true,
-                          "type": "object",
-                          "properties": {
-                            "Next": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Parent": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Previous": {
-                              "nullable": true,
-                              "type": "any"
-                            }
-                          }
-                        }
-                      }
-                    }
-                  }
-                }
-              }
-            },
-            "Parent": {
-              "nullable": true,
-              "type": "object",
-              "properties": {
-                "Next": {
-                  "nullable": true,
-                  "type": "object",
-                  "properties": {
-                    "Next": {
-                      "nullable": true,
-                      "type": "object",
-                      "properties": {
-                        "Next": {
-                          "nullable": true,
-                          "type": "object",
-                          "properties": {
-                            "Next": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Parent": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Previous": {
-                              "nullable": true,
-                              "type": "any"
-                            }
-                          }
-                        },
-                        "Parent": {
-                          "nullable": true,
-                          "type": "object",
-                          "properties": {
-                            "Next": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Parent": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Previous": {
-                              "nullable": true,
-                              "type": "any"
-                            }
-                          }
-                        },
-                        "Previous": {
-                          "nullable": true,
-                          "type": "object",
-                          "properties": {
-                            "Next": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Parent": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Previous": {
-                              "nullable": true,
-                              "type": "any"
-                            }
-                          }
-                        }
-                      }
-                    },
-                    "Parent": {
-                      "nullable": true,
-                      "type": "object",
-                      "properties": {
-                        "Next": {
-                          "nullable": true,
-                          "type": "object",
-                          "properties": {
-                            "Next": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Parent": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Previous": {
-                              "nullable": true,
-                              "type": "any"
-                            }
-                          }
-                        },
-                        "Parent": {
-                          "nullable": true,
-                          "type": "object",
-                          "properties": {
-                            "Next": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Parent": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Previous": {
-                              "nullable": true,
-                              "type": "any"
-                            }
-                          }
-                        },
-                        "Previous": {
-                          "nullable": true,
-                          "type": "object",
-                          "properties": {
-                            "Next": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Parent": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Previous": {
-                              "nullable": true,
-                              "type": "any"
-                            }
-                          }
-                        }
-                      }
-                    },
-                    "Previous": {
-                      "nullable": true,
-                      "type": "object",
-                      "properties": {
-                        "Next": {
-                          "nullable": true,
-                          "type": "object",
-                          "properties": {
-                            "Next": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Parent": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Previous": {
-                              "nullable": true,
-                              "type": "any"
-                            }
-                          }
-                        },
-                        "Parent": {
-                          "nullable": true,
-                          "type": "object",
-                          "properties": {
-                            "Next": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Parent": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Previous": {
-                              "nullable": true,
-                              "type": "any"
-                            }
-                          }
-                        },
-                        "Previous": {
-                          "nullable": true,
-                          "type": "object",
-                          "properties": {
-                            "Next": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Parent": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Previous": {
-                              "nullable": true,
-                              "type": "any"
-                            }
-                          }
-                        }
-                      }
-                    }
-                  }
-                },
-                "Parent": {
-                  "nullable": true,
-                  "type": "object",
-                  "properties": {
-                    "Next": {
-                      "nullable": true,
-                      "type": "object",
-                      "properties": {
-                        "Next": {
-                          "nullable": true,
-                          "type": "object",
-                          "properties": {
-                            "Next": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Parent": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Previous": {
-                              "nullable": true,
-                              "type": "any"
-                            }
-                          }
-                        },
-                        "Parent": {
-                          "nullable": true,
-                          "type": "object",
-                          "properties": {
-                            "Next": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Parent": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Previous": {
-                              "nullable": true,
-                              "type": "any"
-                            }
-                          }
-                        },
-                        "Previous": {
-                          "nullable": true,
-                          "type": "object",
-                          "properties": {
-                            "Next": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Parent": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Previous": {
-                              "nullable": true,
-                              "type": "any"
-                            }
-                          }
-                        }
-                      }
-                    },
-                    "Parent": {
-                      "nullable": true,
-                      "type": "object",
-                      "properties": {
-                        "Next": {
-                          "nullable": true,
-                          "type": "object",
-                          "properties": {
-                            "Next": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Parent": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Previous": {
-                              "nullable": true,
-                              "type": "any"
-                            }
-                          }
-                        },
-                        "Parent": {
-                          "nullable": true,
-                          "type": "object",
-                          "properties": {
-                            "Next": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Parent": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Previous": {
-                              "nullable": true,
-                              "type": "any"
-                            }
-                          }
-                        },
-                        "Previous": {
-                          "nullable": true,
-                          "type": "object",
-                          "properties": {
-                            "Next": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Parent": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Previous": {
-                              "nullable": true,
-                              "type": "any"
-                            }
-                          }
-                        }
-                      }
-                    },
-                    "Previous": {
-                      "nullable": true,
-                      "type": "object",
-                      "properties": {
-                        "Next": {
-                          "nullable": true,
-                          "type": "object",
-                          "properties": {
-                            "Next": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Parent": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Previous": {
-                              "nullable": true,
-                              "type": "any"
-                            }
-                          }
-                        },
-                        "Parent": {
-                          "nullable": true,
-                          "type": "object",
-                          "properties": {
-                            "Next": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Parent": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Previous": {
-                              "nullable": true,
-                              "type": "any"
-                            }
-                          }
-                        },
-                        "Previous": {
-                          "nullable": true,
-                          "type": "object",
-                          "properties": {
-                            "Next": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Parent": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Previous": {
-                              "nullable": true,
-                              "type": "any"
-                            }
-                          }
-                        }
-                      }
-                    }
-                  }
-                },
-                "Previous": {
-                  "nullable": true,
-                  "type": "object",
-                  "properties": {
-                    "Next": {
-                      "nullable": true,
-                      "type": "object",
-                      "properties": {
-                        "Next": {
-                          "nullable": true,
-                          "type": "object",
-                          "properties": {
-                            "Next": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Parent": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Previous": {
-                              "nullable": true,
-                              "type": "any"
-                            }
-                          }
-                        },
-                        "Parent": {
-                          "nullable": true,
-                          "type": "object",
-                          "properties": {
-                            "Next": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Parent": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Previous": {
-                              "nullable": true,
-                              "type": "any"
-                            }
-                          }
-                        },
-                        "Previous": {
-                          "nullable": true,
-                          "type": "object",
-                          "properties": {
-                            "Next": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Parent": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Previous": {
-                              "nullable": true,
-                              "type": "any"
-                            }
-                          }
-                        }
-                      }
-                    },
-                    "Parent": {
-                      "nullable": true,
-                      "type": "object",
-                      "properties": {
-                        "Next": {
-                          "nullable": true,
-                          "type": "object",
-                          "properties": {
-                            "Next": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Parent": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Previous": {
-                              "nullable": true,
-                              "type": "any"
-                            }
-                          }
-                        },
-                        "Parent": {
-                          "nullable": true,
-                          "type": "object",
-                          "properties": {
-                            "Next": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Parent": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Previous": {
-                              "nullable": true,
-                              "type": "any"
-                            }
-                          }
-                        },
-                        "Previous": {
-                          "nullable": true,
-                          "type": "object",
-                          "properties": {
-                            "Next": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Parent": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Previous": {
-                              "nullable": true,
-                              "type": "any"
-                            }
-                          }
-                        }
-                      }
-                    },
-                    "Previous": {
-                      "nullable": true,
-                      "type": "object",
-                      "properties": {
-                        "Next": {
-                          "nullable": true,
-                          "type": "object",
-                          "properties": {
-                            "Next": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Parent": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Previous": {
-                              "nullable": true,
-                              "type": "any"
-                            }
-                          }
-                        },
-                        "Parent": {
-                          "nullable": true,
-                          "type": "object",
-                          "properties": {
-                            "Next": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Parent": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Previous": {
-                              "nullable": true,
-                              "type": "any"
-                            }
-                          }
-                        },
-                        "Previous": {
-                          "nullable": true,
-                          "type": "object",
-                          "properties": {
-                            "Next": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Parent": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Previous": {
-                              "nullable": true,
-                              "type": "any"
-                            }
-                          }
-                        }
-                      }
-                    }
-                  }
-                }
-              }
-            },
-            "Previous": {
-              "nullable": true,
-              "type": "object",
-              "properties": {
-                "Next": {
-                  "nullable": true,
-                  "type": "object",
-                  "properties": {
-                    "Next": {
-                      "nullable": true,
-                      "type": "object",
-                      "properties": {
-                        "Next": {
-                          "nullable": true,
-                          "type": "object",
-                          "properties": {
-                            "Next": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Parent": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Previous": {
-                              "nullable": true,
-                              "type": "any"
-                            }
-                          }
-                        },
-                        "Parent": {
-                          "nullable": true,
-                          "type": "object",
-                          "properties": {
-                            "Next": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Parent": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Previous": {
-                              "nullable": true,
-                              "type": "any"
-                            }
-                          }
-                        },
-                        "Previous": {
-                          "nullable": true,
-                          "type": "object",
-                          "properties": {
-                            "Next": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Parent": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Previous": {
-                              "nullable": true,
-                              "type": "any"
-                            }
-                          }
-                        }
-                      }
-                    },
-                    "Parent": {
-                      "nullable": true,
-                      "type": "object",
-                      "properties": {
-                        "Next": {
-                          "nullable": true,
-                          "type": "object",
-                          "properties": {
-                            "Next": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Parent": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Previous": {
-                              "nullable": true,
-                              "type": "any"
-                            }
-                          }
-                        },
-                        "Parent": {
-                          "nullable": true,
-                          "type": "object",
-                          "properties": {
-                            "Next": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Parent": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Previous": {
-                              "nullable": true,
-                              "type": "any"
-                            }
-                          }
-                        },
-                        "Previous": {
-                          "nullable": true,
-                          "type": "object",
-                          "properties": {
-                            "Next": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Parent": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Previous": {
-                              "nullable": true,
-                              "type": "any"
-                            }
-                          }
-                        }
-                      }
-                    },
-                    "Previous": {
-                      "nullable": true,
-                      "type": "object",
-                      "properties": {
-                        "Next": {
-                          "nullable": true,
-                          "type": "object",
-                          "properties": {
-                            "Next": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Parent": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Previous": {
-                              "nullable": true,
-                              "type": "any"
-                            }
-                          }
-                        },
-                        "Parent": {
-                          "nullable": true,
-                          "type": "object",
-                          "properties": {
-                            "Next": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Parent": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Previous": {
-                              "nullable": true,
-                              "type": "any"
-                            }
-                          }
-                        },
-                        "Previous": {
-                          "nullable": true,
-                          "type": "object",
-                          "properties": {
-                            "Next": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Parent": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Previous": {
-                              "nullable": true,
-                              "type": "any"
-                            }
-                          }
-                        }
-                      }
-                    }
-                  }
-                },
-                "Parent": {
-                  "nullable": true,
-                  "type": "object",
-                  "properties": {
-                    "Next": {
-                      "nullable": true,
-                      "type": "object",
-                      "properties": {
-                        "Next": {
-                          "nullable": true,
-                          "type": "object",
-                          "properties": {
-                            "Next": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Parent": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Previous": {
-                              "nullable": true,
-                              "type": "any"
-                            }
-                          }
-                        },
-                        "Parent": {
-                          "nullable": true,
-                          "type": "object",
-                          "properties": {
-                            "Next": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Parent": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Previous": {
-                              "nullable": true,
-                              "type": "any"
-                            }
-                          }
-                        },
-                        "Previous": {
-                          "nullable": true,
-                          "type": "object",
-                          "properties": {
-                            "Next": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Parent": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Previous": {
-                              "nullable": true,
-                              "type": "any"
-                            }
-                          }
-                        }
-                      }
-                    },
-                    "Parent": {
-                      "nullable": true,
-                      "type": "object",
-                      "properties": {
-                        "Next": {
-                          "nullable": true,
-                          "type": "object",
-                          "properties": {
-                            "Next": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Parent": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Previous": {
-                              "nullable": true,
-                              "type": "any"
-                            }
-                          }
-                        },
-                        "Parent": {
-                          "nullable": true,
-                          "type": "object",
-                          "properties": {
-                            "Next": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Parent": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Previous": {
-                              "nullable": true,
-                              "type": "any"
-                            }
-                          }
-                        },
-                        "Previous": {
-                          "nullable": true,
-                          "type": "object",
-                          "properties": {
-                            "Next": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Parent": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Previous": {
-                              "nullable": true,
-                              "type": "any"
-                            }
-                          }
-                        }
-                      }
-                    },
-                    "Previous": {
-                      "nullable": true,
-                      "type": "object",
-                      "properties": {
-                        "Next": {
-                          "nullable": true,
-                          "type": "object",
-                          "properties": {
-                            "Next": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Parent": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Previous": {
-                              "nullable": true,
-                              "type": "any"
-                            }
-                          }
-                        },
-                        "Parent": {
-                          "nullable": true,
-                          "type": "object",
-                          "properties": {
-                            "Next": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Parent": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Previous": {
-                              "nullable": true,
-                              "type": "any"
-                            }
-                          }
-                        },
-                        "Previous": {
-                          "nullable": true,
-                          "type": "object",
-                          "properties": {
-                            "Next": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Parent": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Previous": {
-                              "nullable": true,
-                              "type": "any"
-                            }
-                          }
-                        }
-                      }
-                    }
-                  }
-                },
-                "Previous": {
-                  "nullable": true,
-                  "type": "object",
-                  "properties": {
-                    "Next": {
-                      "nullable": true,
-                      "type": "object",
-                      "properties": {
-                        "Next": {
-                          "nullable": true,
-                          "type": "object",
-                          "properties": {
-                            "Next": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Parent": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Previous": {
-                              "nullable": true,
-                              "type": "any"
-                            }
-                          }
-                        },
-                        "Parent": {
-                          "nullable": true,
-                          "type": "object",
-                          "properties": {
-                            "Next": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Parent": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Previous": {
-                              "nullable": true,
-                              "type": "any"
-                            }
-                          }
-                        },
-                        "Previous": {
-                          "nullable": true,
-                          "type": "object",
-                          "properties": {
-                            "Next": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Parent": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Previous": {
-                              "nullable": true,
-                              "type": "any"
-                            }
-                          }
-                        }
-                      }
-                    },
-                    "Parent": {
-                      "nullable": true,
-                      "type": "object",
-                      "properties": {
-                        "Next": {
-                          "nullable": true,
-                          "type": "object",
-                          "properties": {
-                            "Next": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Parent": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Previous": {
-                              "nullable": true,
-                              "type": "any"
-                            }
-                          }
-                        },
-                        "Parent": {
-                          "nullable": true,
-                          "type": "object",
-                          "properties": {
-                            "Next": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Parent": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Previous": {
-                              "nullable": true,
-                              "type": "any"
-                            }
-                          }
-                        },
-                        "Previous": {
-                          "nullable": true,
-                          "type": "object",
-                          "properties": {
-                            "Next": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Parent": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Previous": {
-                              "nullable": true,
-                              "type": "any"
-                            }
-                          }
-                        }
-                      }
-                    },
-                    "Previous": {
-                      "nullable": true,
-                      "type": "object",
-                      "properties": {
-                        "Next": {
-                          "nullable": true,
-                          "type": "object",
-                          "properties": {
-                            "Next": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Parent": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Previous": {
-                              "nullable": true,
-                              "type": "any"
-                            }
-                          }
-                        },
-                        "Parent": {
-                          "nullable": true,
-                          "type": "object",
-                          "properties": {
-                            "Next": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Parent": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Previous": {
-                              "nullable": true,
-                              "type": "any"
-                            }
-                          }
-                        },
-                        "Previous": {
-                          "nullable": true,
-                          "type": "object",
-                          "properties": {
-                            "Next": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Parent": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Previous": {
-                              "nullable": true,
-                              "type": "any"
-                            }
-                          }
-                        }
-                      }
-                    }
-                  }
-                }
-              }
-            }
+          "additionalProperties": {
+            "nullable": true,
+            "type": "any"
           }
         },
         "CallTimeoutMs": {
@@ -27310,1699 +25725,9 @@
         "ToolSchemaSnapshot": {
           "nullable": true,
           "type": "object",
-          "properties": {
-            "Next": {
-              "nullable": true,
-              "type": "object",
-              "properties": {
-                "Next": {
-                  "nullable": true,
-                  "type": "object",
-                  "properties": {
-                    "Next": {
-                      "nullable": true,
-                      "type": "object",
-                      "properties": {
-                        "Next": {
-                          "nullable": true,
-                          "type": "object",
-                          "properties": {
-                            "Next": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Parent": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Previous": {
-                              "nullable": true,
-                              "type": "any"
-                            }
-                          }
-                        },
-                        "Parent": {
-                          "nullable": true,
-                          "type": "object",
-                          "properties": {
-                            "Next": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Parent": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Previous": {
-                              "nullable": true,
-                              "type": "any"
-                            }
-                          }
-                        },
-                        "Previous": {
-                          "nullable": true,
-                          "type": "object",
-                          "properties": {
-                            "Next": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Parent": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Previous": {
-                              "nullable": true,
-                              "type": "any"
-                            }
-                          }
-                        }
-                      }
-                    },
-                    "Parent": {
-                      "nullable": true,
-                      "type": "object",
-                      "properties": {
-                        "Next": {
-                          "nullable": true,
-                          "type": "object",
-                          "properties": {
-                            "Next": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Parent": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Previous": {
-                              "nullable": true,
-                              "type": "any"
-                            }
-                          }
-                        },
-                        "Parent": {
-                          "nullable": true,
-                          "type": "object",
-                          "properties": {
-                            "Next": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Parent": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Previous": {
-                              "nullable": true,
-                              "type": "any"
-                            }
-                          }
-                        },
-                        "Previous": {
-                          "nullable": true,
-                          "type": "object",
-                          "properties": {
-                            "Next": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Parent": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Previous": {
-                              "nullable": true,
-                              "type": "any"
-                            }
-                          }
-                        }
-                      }
-                    },
-                    "Previous": {
-                      "nullable": true,
-                      "type": "object",
-                      "properties": {
-                        "Next": {
-                          "nullable": true,
-                          "type": "object",
-                          "properties": {
-                            "Next": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Parent": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Previous": {
-                              "nullable": true,
-                              "type": "any"
-                            }
-                          }
-                        },
-                        "Parent": {
-                          "nullable": true,
-                          "type": "object",
-                          "properties": {
-                            "Next": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Parent": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Previous": {
-                              "nullable": true,
-                              "type": "any"
-                            }
-                          }
-                        },
-                        "Previous": {
-                          "nullable": true,
-                          "type": "object",
-                          "properties": {
-                            "Next": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Parent": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Previous": {
-                              "nullable": true,
-                              "type": "any"
-                            }
-                          }
-                        }
-                      }
-                    }
-                  }
-                },
-                "Parent": {
-                  "nullable": true,
-                  "type": "object",
-                  "properties": {
-                    "Next": {
-                      "nullable": true,
-                      "type": "object",
-                      "properties": {
-                        "Next": {
-                          "nullable": true,
-                          "type": "object",
-                          "properties": {
-                            "Next": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Parent": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Previous": {
-                              "nullable": true,
-                              "type": "any"
-                            }
-                          }
-                        },
-                        "Parent": {
-                          "nullable": true,
-                          "type": "object",
-                          "properties": {
-                            "Next": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Parent": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Previous": {
-                              "nullable": true,
-                              "type": "any"
-                            }
-                          }
-                        },
-                        "Previous": {
-                          "nullable": true,
-                          "type": "object",
-                          "properties": {
-                            "Next": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Parent": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Previous": {
-                              "nullable": true,
-                              "type": "any"
-                            }
-                          }
-                        }
-                      }
-                    },
-                    "Parent": {
-                      "nullable": true,
-                      "type": "object",
-                      "properties": {
-                        "Next": {
-                          "nullable": true,
-                          "type": "object",
-                          "properties": {
-                            "Next": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Parent": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Previous": {
-                              "nullable": true,
-                              "type": "any"
-                            }
-                          }
-                        },
-                        "Parent": {
-                          "nullable": true,
-                          "type": "object",
-                          "properties": {
-                            "Next": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Parent": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Previous": {
-                              "nullable": true,
-                              "type": "any"
-                            }
-                          }
-                        },
-                        "Previous": {
-                          "nullable": true,
-                          "type": "object",
-                          "properties": {
-                            "Next": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Parent": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Previous": {
-                              "nullable": true,
-                              "type": "any"
-                            }
-                          }
-                        }
-                      }
-                    },
-                    "Previous": {
-                      "nullable": true,
-                      "type": "object",
-                      "properties": {
-                        "Next": {
-                          "nullable": true,
-                          "type": "object",
-                          "properties": {
-                            "Next": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Parent": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Previous": {
-                              "nullable": true,
-                              "type": "any"
-                            }
-                          }
-                        },
-                        "Parent": {
-                          "nullable": true,
-                          "type": "object",
-                          "properties": {
-                            "Next": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Parent": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Previous": {
-                              "nullable": true,
-                              "type": "any"
-                            }
-                          }
-                        },
-                        "Previous": {
-                          "nullable": true,
-                          "type": "object",
-                          "properties": {
-                            "Next": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Parent": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Previous": {
-                              "nullable": true,
-                              "type": "any"
-                            }
-                          }
-                        }
-                      }
-                    }
-                  }
-                },
-                "Previous": {
-                  "nullable": true,
-                  "type": "object",
-                  "properties": {
-                    "Next": {
-                      "nullable": true,
-                      "type": "object",
-                      "properties": {
-                        "Next": {
-                          "nullable": true,
-                          "type": "object",
-                          "properties": {
-                            "Next": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Parent": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Previous": {
-                              "nullable": true,
-                              "type": "any"
-                            }
-                          }
-                        },
-                        "Parent": {
-                          "nullable": true,
-                          "type": "object",
-                          "properties": {
-                            "Next": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Parent": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Previous": {
-                              "nullable": true,
-                              "type": "any"
-                            }
-                          }
-                        },
-                        "Previous": {
-                          "nullable": true,
-                          "type": "object",
-                          "properties": {
-                            "Next": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Parent": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Previous": {
-                              "nullable": true,
-                              "type": "any"
-                            }
-                          }
-                        }
-                      }
-                    },
-                    "Parent": {
-                      "nullable": true,
-                      "type": "object",
-                      "properties": {
-                        "Next": {
-                          "nullable": true,
-                          "type": "object",
-                          "properties": {
-                            "Next": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Parent": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Previous": {
-                              "nullable": true,
-                              "type": "any"
-                            }
-                          }
-                        },
-                        "Parent": {
-                          "nullable": true,
-                          "type": "object",
-                          "properties": {
-                            "Next": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Parent": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Previous": {
-                              "nullable": true,
-                              "type": "any"
-                            }
-                          }
-                        },
-                        "Previous": {
-                          "nullable": true,
-                          "type": "object",
-                          "properties": {
-                            "Next": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Parent": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Previous": {
-                              "nullable": true,
-                              "type": "any"
-                            }
-                          }
-                        }
-                      }
-                    },
-                    "Previous": {
-                      "nullable": true,
-                      "type": "object",
-                      "properties": {
-                        "Next": {
-                          "nullable": true,
-                          "type": "object",
-                          "properties": {
-                            "Next": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Parent": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Previous": {
-                              "nullable": true,
-                              "type": "any"
-                            }
-                          }
-                        },
-                        "Parent": {
-                          "nullable": true,
-                          "type": "object",
-                          "properties": {
-                            "Next": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Parent": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Previous": {
-                              "nullable": true,
-                              "type": "any"
-                            }
-                          }
-                        },
-                        "Previous": {
-                          "nullable": true,
-                          "type": "object",
-                          "properties": {
-                            "Next": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Parent": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Previous": {
-                              "nullable": true,
-                              "type": "any"
-                            }
-                          }
-                        }
-                      }
-                    }
-                  }
-                }
-              }
-            },
-            "Parent": {
-              "nullable": true,
-              "type": "object",
-              "properties": {
-                "Next": {
-                  "nullable": true,
-                  "type": "object",
-                  "properties": {
-                    "Next": {
-                      "nullable": true,
-                      "type": "object",
-                      "properties": {
-                        "Next": {
-                          "nullable": true,
-                          "type": "object",
-                          "properties": {
-                            "Next": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Parent": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Previous": {
-                              "nullable": true,
-                              "type": "any"
-                            }
-                          }
-                        },
-                        "Parent": {
-                          "nullable": true,
-                          "type": "object",
-                          "properties": {
-                            "Next": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Parent": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Previous": {
-                              "nullable": true,
-                              "type": "any"
-                            }
-                          }
-                        },
-                        "Previous": {
-                          "nullable": true,
-                          "type": "object",
-                          "properties": {
-                            "Next": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Parent": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Previous": {
-                              "nullable": true,
-                              "type": "any"
-                            }
-                          }
-                        }
-                      }
-                    },
-                    "Parent": {
-                      "nullable": true,
-                      "type": "object",
-                      "properties": {
-                        "Next": {
-                          "nullable": true,
-                          "type": "object",
-                          "properties": {
-                            "Next": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Parent": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Previous": {
-                              "nullable": true,
-                              "type": "any"
-                            }
-                          }
-                        },
-                        "Parent": {
-                          "nullable": true,
-                          "type": "object",
-                          "properties": {
-                            "Next": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Parent": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Previous": {
-                              "nullable": true,
-                              "type": "any"
-                            }
-                          }
-                        },
-                        "Previous": {
-                          "nullable": true,
-                          "type": "object",
-                          "properties": {
-                            "Next": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Parent": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Previous": {
-                              "nullable": true,
-                              "type": "any"
-                            }
-                          }
-                        }
-                      }
-                    },
-                    "Previous": {
-                      "nullable": true,
-                      "type": "object",
-                      "properties": {
-                        "Next": {
-                          "nullable": true,
-                          "type": "object",
-                          "properties": {
-                            "Next": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Parent": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Previous": {
-                              "nullable": true,
-                              "type": "any"
-                            }
-                          }
-                        },
-                        "Parent": {
-                          "nullable": true,
-                          "type": "object",
-                          "properties": {
-                            "Next": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Parent": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Previous": {
-                              "nullable": true,
-                              "type": "any"
-                            }
-                          }
-                        },
-                        "Previous": {
-                          "nullable": true,
-                          "type": "object",
-                          "properties": {
-                            "Next": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Parent": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Previous": {
-                              "nullable": true,
-                              "type": "any"
-                            }
-                          }
-                        }
-                      }
-                    }
-                  }
-                },
-                "Parent": {
-                  "nullable": true,
-                  "type": "object",
-                  "properties": {
-                    "Next": {
-                      "nullable": true,
-                      "type": "object",
-                      "properties": {
-                        "Next": {
-                          "nullable": true,
-                          "type": "object",
-                          "properties": {
-                            "Next": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Parent": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Previous": {
-                              "nullable": true,
-                              "type": "any"
-                            }
-                          }
-                        },
-                        "Parent": {
-                          "nullable": true,
-                          "type": "object",
-                          "properties": {
-                            "Next": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Parent": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Previous": {
-                              "nullable": true,
-                              "type": "any"
-                            }
-                          }
-                        },
-                        "Previous": {
-                          "nullable": true,
-                          "type": "object",
-                          "properties": {
-                            "Next": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Parent": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Previous": {
-                              "nullable": true,
-                              "type": "any"
-                            }
-                          }
-                        }
-                      }
-                    },
-                    "Parent": {
-                      "nullable": true,
-                      "type": "object",
-                      "properties": {
-                        "Next": {
-                          "nullable": true,
-                          "type": "object",
-                          "properties": {
-                            "Next": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Parent": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Previous": {
-                              "nullable": true,
-                              "type": "any"
-                            }
-                          }
-                        },
-                        "Parent": {
-                          "nullable": true,
-                          "type": "object",
-                          "properties": {
-                            "Next": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Parent": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Previous": {
-                              "nullable": true,
-                              "type": "any"
-                            }
-                          }
-                        },
-                        "Previous": {
-                          "nullable": true,
-                          "type": "object",
-                          "properties": {
-                            "Next": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Parent": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Previous": {
-                              "nullable": true,
-                              "type": "any"
-                            }
-                          }
-                        }
-                      }
-                    },
-                    "Previous": {
-                      "nullable": true,
-                      "type": "object",
-                      "properties": {
-                        "Next": {
-                          "nullable": true,
-                          "type": "object",
-                          "properties": {
-                            "Next": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Parent": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Previous": {
-                              "nullable": true,
-                              "type": "any"
-                            }
-                          }
-                        },
-                        "Parent": {
-                          "nullable": true,
-                          "type": "object",
-                          "properties": {
-                            "Next": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Parent": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Previous": {
-                              "nullable": true,
-                              "type": "any"
-                            }
-                          }
-                        },
-                        "Previous": {
-                          "nullable": true,
-                          "type": "object",
-                          "properties": {
-                            "Next": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Parent": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Previous": {
-                              "nullable": true,
-                              "type": "any"
-                            }
-                          }
-                        }
-                      }
-                    }
-                  }
-                },
-                "Previous": {
-                  "nullable": true,
-                  "type": "object",
-                  "properties": {
-                    "Next": {
-                      "nullable": true,
-                      "type": "object",
-                      "properties": {
-                        "Next": {
-                          "nullable": true,
-                          "type": "object",
-                          "properties": {
-                            "Next": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Parent": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Previous": {
-                              "nullable": true,
-                              "type": "any"
-                            }
-                          }
-                        },
-                        "Parent": {
-                          "nullable": true,
-                          "type": "object",
-                          "properties": {
-                            "Next": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Parent": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Previous": {
-                              "nullable": true,
-                              "type": "any"
-                            }
-                          }
-                        },
-                        "Previous": {
-                          "nullable": true,
-                          "type": "object",
-                          "properties": {
-                            "Next": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Parent": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Previous": {
-                              "nullable": true,
-                              "type": "any"
-                            }
-                          }
-                        }
-                      }
-                    },
-                    "Parent": {
-                      "nullable": true,
-                      "type": "object",
-                      "properties": {
-                        "Next": {
-                          "nullable": true,
-                          "type": "object",
-                          "properties": {
-                            "Next": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Parent": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Previous": {
-                              "nullable": true,
-                              "type": "any"
-                            }
-                          }
-                        },
-                        "Parent": {
-                          "nullable": true,
-                          "type": "object",
-                          "properties": {
-                            "Next": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Parent": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Previous": {
-                              "nullable": true,
-                              "type": "any"
-                            }
-                          }
-                        },
-                        "Previous": {
-                          "nullable": true,
-                          "type": "object",
-                          "properties": {
-                            "Next": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Parent": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Previous": {
-                              "nullable": true,
-                              "type": "any"
-                            }
-                          }
-                        }
-                      }
-                    },
-                    "Previous": {
-                      "nullable": true,
-                      "type": "object",
-                      "properties": {
-                        "Next": {
-                          "nullable": true,
-                          "type": "object",
-                          "properties": {
-                            "Next": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Parent": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Previous": {
-                              "nullable": true,
-                              "type": "any"
-                            }
-                          }
-                        },
-                        "Parent": {
-                          "nullable": true,
-                          "type": "object",
-                          "properties": {
-                            "Next": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Parent": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Previous": {
-                              "nullable": true,
-                              "type": "any"
-                            }
-                          }
-                        },
-                        "Previous": {
-                          "nullable": true,
-                          "type": "object",
-                          "properties": {
-                            "Next": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Parent": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Previous": {
-                              "nullable": true,
-                              "type": "any"
-                            }
-                          }
-                        }
-                      }
-                    }
-                  }
-                }
-              }
-            },
-            "Previous": {
-              "nullable": true,
-              "type": "object",
-              "properties": {
-                "Next": {
-                  "nullable": true,
-                  "type": "object",
-                  "properties": {
-                    "Next": {
-                      "nullable": true,
-                      "type": "object",
-                      "properties": {
-                        "Next": {
-                          "nullable": true,
-                          "type": "object",
-                          "properties": {
-                            "Next": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Parent": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Previous": {
-                              "nullable": true,
-                              "type": "any"
-                            }
-                          }
-                        },
-                        "Parent": {
-                          "nullable": true,
-                          "type": "object",
-                          "properties": {
-                            "Next": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Parent": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Previous": {
-                              "nullable": true,
-                              "type": "any"
-                            }
-                          }
-                        },
-                        "Previous": {
-                          "nullable": true,
-                          "type": "object",
-                          "properties": {
-                            "Next": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Parent": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Previous": {
-                              "nullable": true,
-                              "type": "any"
-                            }
-                          }
-                        }
-                      }
-                    },
-                    "Parent": {
-                      "nullable": true,
-                      "type": "object",
-                      "properties": {
-                        "Next": {
-                          "nullable": true,
-                          "type": "object",
-                          "properties": {
-                            "Next": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Parent": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Previous": {
-                              "nullable": true,
-                              "type": "any"
-                            }
-                          }
-                        },
-                        "Parent": {
-                          "nullable": true,
-                          "type": "object",
-                          "properties": {
-                            "Next": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Parent": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Previous": {
-                              "nullable": true,
-                              "type": "any"
-                            }
-                          }
-                        },
-                        "Previous": {
-                          "nullable": true,
-                          "type": "object",
-                          "properties": {
-                            "Next": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Parent": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Previous": {
-                              "nullable": true,
-                              "type": "any"
-                            }
-                          }
-                        }
-                      }
-                    },
-                    "Previous": {
-                      "nullable": true,
-                      "type": "object",
-                      "properties": {
-                        "Next": {
-                          "nullable": true,
-                          "type": "object",
-                          "properties": {
-                            "Next": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Parent": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Previous": {
-                              "nullable": true,
-                              "type": "any"
-                            }
-                          }
-                        },
-                        "Parent": {
-                          "nullable": true,
-                          "type": "object",
-                          "properties": {
-                            "Next": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Parent": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Previous": {
-                              "nullable": true,
-                              "type": "any"
-                            }
-                          }
-                        },
-                        "Previous": {
-                          "nullable": true,
-                          "type": "object",
-                          "properties": {
-                            "Next": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Parent": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Previous": {
-                              "nullable": true,
-                              "type": "any"
-                            }
-                          }
-                        }
-                      }
-                    }
-                  }
-                },
-                "Parent": {
-                  "nullable": true,
-                  "type": "object",
-                  "properties": {
-                    "Next": {
-                      "nullable": true,
-                      "type": "object",
-                      "properties": {
-                        "Next": {
-                          "nullable": true,
-                          "type": "object",
-                          "properties": {
-                            "Next": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Parent": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Previous": {
-                              "nullable": true,
-                              "type": "any"
-                            }
-                          }
-                        },
-                        "Parent": {
-                          "nullable": true,
-                          "type": "object",
-                          "properties": {
-                            "Next": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Parent": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Previous": {
-                              "nullable": true,
-                              "type": "any"
-                            }
-                          }
-                        },
-                        "Previous": {
-                          "nullable": true,
-                          "type": "object",
-                          "properties": {
-                            "Next": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Parent": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Previous": {
-                              "nullable": true,
-                              "type": "any"
-                            }
-                          }
-                        }
-                      }
-                    },
-                    "Parent": {
-                      "nullable": true,
-                      "type": "object",
-                      "properties": {
-                        "Next": {
-                          "nullable": true,
-                          "type": "object",
-                          "properties": {
-                            "Next": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Parent": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Previous": {
-                              "nullable": true,
-                              "type": "any"
-                            }
-                          }
-                        },
-                        "Parent": {
-                          "nullable": true,
-                          "type": "object",
-                          "properties": {
-                            "Next": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Parent": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Previous": {
-                              "nullable": true,
-                              "type": "any"
-                            }
-                          }
-                        },
-                        "Previous": {
-                          "nullable": true,
-                          "type": "object",
-                          "properties": {
-                            "Next": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Parent": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Previous": {
-                              "nullable": true,
-                              "type": "any"
-                            }
-                          }
-                        }
-                      }
-                    },
-                    "Previous": {
-                      "nullable": true,
-                      "type": "object",
-                      "properties": {
-                        "Next": {
-                          "nullable": true,
-                          "type": "object",
-                          "properties": {
-                            "Next": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Parent": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Previous": {
-                              "nullable": true,
-                              "type": "any"
-                            }
-                          }
-                        },
-                        "Parent": {
-                          "nullable": true,
-                          "type": "object",
-                          "properties": {
-                            "Next": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Parent": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Previous": {
-                              "nullable": true,
-                              "type": "any"
-                            }
-                          }
-                        },
-                        "Previous": {
-                          "nullable": true,
-                          "type": "object",
-                          "properties": {
-                            "Next": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Parent": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Previous": {
-                              "nullable": true,
-                              "type": "any"
-                            }
-                          }
-                        }
-                      }
-                    }
-                  }
-                },
-                "Previous": {
-                  "nullable": true,
-                  "type": "object",
-                  "properties": {
-                    "Next": {
-                      "nullable": true,
-                      "type": "object",
-                      "properties": {
-                        "Next": {
-                          "nullable": true,
-                          "type": "object",
-                          "properties": {
-                            "Next": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Parent": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Previous": {
-                              "nullable": true,
-                              "type": "any"
-                            }
-                          }
-                        },
-                        "Parent": {
-                          "nullable": true,
-                          "type": "object",
-                          "properties": {
-                            "Next": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Parent": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Previous": {
-                              "nullable": true,
-                              "type": "any"
-                            }
-                          }
-                        },
-                        "Previous": {
-                          "nullable": true,
-                          "type": "object",
-                          "properties": {
-                            "Next": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Parent": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Previous": {
-                              "nullable": true,
-                              "type": "any"
-                            }
-                          }
-                        }
-                      }
-                    },
-                    "Parent": {
-                      "nullable": true,
-                      "type": "object",
-                      "properties": {
-                        "Next": {
-                          "nullable": true,
-                          "type": "object",
-                          "properties": {
-                            "Next": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Parent": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Previous": {
-                              "nullable": true,
-                              "type": "any"
-                            }
-                          }
-                        },
-                        "Parent": {
-                          "nullable": true,
-                          "type": "object",
-                          "properties": {
-                            "Next": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Parent": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Previous": {
-                              "nullable": true,
-                              "type": "any"
-                            }
-                          }
-                        },
-                        "Previous": {
-                          "nullable": true,
-                          "type": "object",
-                          "properties": {
-                            "Next": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Parent": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Previous": {
-                              "nullable": true,
-                              "type": "any"
-                            }
-                          }
-                        }
-                      }
-                    },
-                    "Previous": {
-                      "nullable": true,
-                      "type": "object",
-                      "properties": {
-                        "Next": {
-                          "nullable": true,
-                          "type": "object",
-                          "properties": {
-                            "Next": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Parent": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Previous": {
-                              "nullable": true,
-                              "type": "any"
-                            }
-                          }
-                        },
-                        "Parent": {
-                          "nullable": true,
-                          "type": "object",
-                          "properties": {
-                            "Next": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Parent": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Previous": {
-                              "nullable": true,
-                              "type": "any"
-                            }
-                          }
-                        },
-                        "Previous": {
-                          "nullable": true,
-                          "type": "object",
-                          "properties": {
-                            "Next": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Parent": {
-                              "nullable": true,
-                              "type": "any"
-                            },
-                            "Previous": {
-                              "nullable": true,
-                              "type": "any"
-                            }
-                          }
-                        }
-                      }
-                    }
-                  }
-                }
-              }
-            }
+          "additionalProperties": {
+            "nullable": true,
+            "type": "any"
           }
         }
       }
@@ -29538,7 +26263,7 @@
       "template": {
         "ActionTypeName": "EXM.MatricPro.Actions.ActionStreamDeckContainer",
         "StreamDeckActionResources": {},
-        "StreamDeckInstanceId": "4e123ffdbea1465d91c491671df04f0a",
+        "StreamDeckInstanceId": "d61e11388d724ee6b503701bc81d532a",
         "StreamDeckPluginUUID": null,
         "StreamDeckActionUUID": null,
         "StreamDeckController": null,
