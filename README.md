@@ -8,7 +8,9 @@ Dynamic control images can declare additional resources that survive saving and 
 
 Build Digital Combat Simulator cockpit panels with controls and live simulator feedback through DCS-BIOS and DCS-BIOS-MATRIC-Middleware (DBMM). The skill can also use your input profiles to create panels for Microsoft Flight Simulator 2020/2024, X-Plane 11/12, Kerbal Space Program, Star Citizen, Elite Dangerous, Euro Truck Simulator 2, Farming Simulator, iRacing and Assetto Corsa Competizione. For OBS Studio, it can discover your own scenes, sources and settings from a live connection or an exported collection, then build a deck around your setup using MATRIC's OBS integration.
 
-For Star Citizen, MATRIC also works with [StarDeck](https://github.com/cig-oss/sc-stardeck-plugin) for two-way game commands and live state displays. The development skill now prefers this integration for supported functions, with keyboard/vJoy profiles available as an alternative. See [StarDeck setup and authoring](skills/matric-decks/references/star-deck.md) for prerequisites and compatibility limits.
+For Star Citizen, MATRIC works with [StarDeck](https://github.com/cig-oss/sc-stardeck-plugin) for two-way game commands and live state displays. The skill prefers this integration for supported functions, with keyboard/vJoy profiles available as an alternative. See [StarDeck setup and authoring](skills/matric-decks/references/star-deck.md) for prerequisites and compatibility limits.
+
+The skill can also build controls around [MATRIC's native MCP connections](skills/matric-decks/references/mcp.md) and [check your Desktop version](skills/matric-decks/references/workflow-reports.md#check-the-matric-desktop-version) against the public release. You can continue authoring offline.
 
 ## Prompt examples and results
 

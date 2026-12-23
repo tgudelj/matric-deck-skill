@@ -42,7 +42,7 @@ For an existing deck with nested resources, stage a copy, give conflicting basen
 
 Use real UUIDs for newly authored deck/page/control identities; the strings above explain the relationships. Page titles are not page IDs. Navigation points to the page ID. Each control has integer `X`, `Y`, `Width`, `Height` measured in grid cells, with a zero-based origin at the upper left. Keep controls inside `Cols` and `Rows`. Overlaps may be intentional for layered designs; the validator reports them as warnings.
 
-The current MATRIC implementation supports at most **200 columns and 200 rows per page**, independently, with both values positive integers. The editor's page settings and native maximum-grid persistence check establish this limit; it supersedes the older 50/80 guidance. The helper rejects values outside 1–200 before creating a draft and during validation/packaging. Preserve valid imported grids, including 192×108, when changing bindings. More grid cells do not imply more usable touch targets. Older MATRIC targets need their own compatibility check.
+The portable helper accepts **1–200 columns and 1–200 rows per page**, independently, as positive integers. It enforces these limits during draft creation, validation and packaging. MATRIC editor limits vary by version. Verify the target before using a large grid and preserve valid imported grids, including 192×108, when changing bindings. More grid cells do not imply more usable touch targets.
 
 ## Transparency controls
 

@@ -41,6 +41,27 @@ class PackagingTests(unittest.TestCase):
                             packager.package(root / "invalid-release")
                         self.assertFalse((root / "invalid-release").exists())
 
+    def test_packaged_version_check_uses_only_bundled_metadata_offline(self):
+        with tempfile.TemporaryDirectory(prefix="matric-version-package-") as temp:
+            root = Path(temp)
+            archive, _ = packager.package(root / "release")
+            with zipfile.ZipFile(archive) as zipped:
+                zipped.extractall(root / "installed")
+            skill = root / "installed/matric-decks"
+            catalog = json.loads((skill / "references/catalog.json").read_text(encoding="utf-8-sig"))
+            build = catalog["matric_version"]
+            command = [sys.executable, "-IB", str(skill / "scripts/matric_version.py"), "--offline"]
+            result = subprocess.run([*command, "--installed", build], cwd=root, capture_output=True, text=True)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            report = json.loads(result.stdout)
+            self.assertEqual(report["catalog_version"], build)
+            self.assertIsNone(report["target_version"])
+            self.assertFalse(report["latest_checked"])
+            self.assertFalse(report["update_required"])
+            result = subprocess.run([*command, "--installed", "invalid"], cwd=root, capture_output=True, text=True)
+            self.assertEqual(result.returncode, 1)
+            self.assertNotIn("Traceback", result.stderr)
+
     def test_packaged_mcp_example_runs_without_repository_or_native_application(self):
         with tempfile.TemporaryDirectory(prefix="matric-mcp-package-") as temp:
             root = Path(temp)

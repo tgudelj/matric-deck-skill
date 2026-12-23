@@ -19,6 +19,31 @@ Use the same tone in the chat summary and authored control/review notes:
 
 Use each example only when it matches the result. For a failed check, say what needs fixing; for a missing check, say what to try next. Keep visual checks, importing into MATRIC, trying the physical device and using the target app separate. Technical IDs, fingerprints, discovery JSON and changed field paths remain available in the report's expandable Technical details section. User-authored notes are displayed as supplied, so write them in this tone too.
 
+## Check the MATRIC Desktop version
+
+Run this separate check when establishing the target Desktop build or deciding whether a feature is available. The examples use illustrative versions. Supply `--installed` from the user's confirmed Desktop product version. Omit it if unknown. Deck format, skill release, phone client version and DLL file version cannot identify the installed Desktop release.
+
+```text
+python scripts/matric_version.py --installed 2.9.40
+python scripts/matric_version.py --offline
+python scripts/matric_version.py --update-info /inputs/update.json --installed 2.9.40
+python scripts/matric_version.py --offline --installed 2.9.40 --minimum 2.9.41
+```
+
+By default the checker reads the [public Desktop production feed](https://matricapp.com/update2.json) with a ten-second timeout and a 256 KiB limit. It sends no deck, configuration or version details and installs nothing. Setup, validation and packaging never call this feed.
+
+| Report `source` | How to use the result |
+| --- | --- |
+| `live` | The feed answered and `latest_checked` is true. Recommend the [official update](https://matricapp.com/download.html) to users running an older version. |
+| `saved` | The supplied JSON records a past observation. Comparisons refer to that snapshot. Confirm the current release before updating. |
+| `offline` or `unavailable` | Production is unknown. Continue authoring and disclose outstanding compatibility checks. A failed request includes a warning. |
+
+Read both `user_message` and `warning`. The catalog identifies the build used to export controls and actions. It can be newer than production. Do not direct users to install a development build just because the catalog is ahead. If production is newer, verify any new definitions against an updated skill before relying on them.
+
+Use `--minimum` only with an independently verified Desktop requirement for the requested feature. When `minimum_met` is false, explain which feature needs a newer build and whether production provides it. A null result means the minimum or installation is unknown. Check client, plugin and device requirements separately. Preserve the requested functionality and disclose unresolved setup in the handover.
+
+Exit 0 means no production or catalog update was identified, including when evidence is unavailable. Exit 1 indicates invalid input or catalog metadata. Exit 2 means the installation trails the reported production version. Exit 3 means the catalog trails that version and takes precedence over 2. Inspect `update_required`, `catalog_update_required` and `minimum_met` separately. None of these checks tests native import or live behavior.
+
 ## Check the setup
 
 Run the relevant setup check when establishing a new authoring context or when its configuration changes. Use explicit paths; profile discovery lists candidates but never selects an active profile. Choose `desktop` for ordinary shortcuts and `game` for the supported input-profile readers. The `dcs` target checks the DCS-BIOS/DBMM authoring path; a keyboard-only DCS panel can use the desktop path and separately verified shortcuts.

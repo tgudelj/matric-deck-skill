@@ -3,6 +3,8 @@ $ErrorActionPreference = 'Stop'
 if (!$OutputPath) { $OutputPath = Join-Path $PSScriptRoot '../skills/matric-decks/references/catalog.json' }
 $DesktopBin = [IO.Path]::GetFullPath($DesktopBin)
 $OutputPath = [IO.Path]::GetFullPath($OutputPath)
+$productVersion = (Get-Item -LiteralPath (Join-Path $DesktopBin 'MatricServer.exe')).VersionInfo.ProductVersion
+if (!$productVersion) { throw 'MatricServer.exe has no Desktop product version.' }
 $vswhere = Join-Path ${env:ProgramFiles(x86)} 'Microsoft Visual Studio/Installer/vswhere.exe'
 $compiler = & $vswhere -latest -products '*' -requires Microsoft.Component.MSBuild -find 'MSBuild\**\Bin\Roslyn\csc.exe' | Select-Object -First 1
 if (!$compiler) { throw 'Visual Studio C# compiler was not found.' }
@@ -16,7 +18,7 @@ try {
     Get-ChildItem -LiteralPath $DesktopBin -Filter '*.dll' | Copy-Item -Destination $testDirectory
     Copy-Item -LiteralPath (Join-Path $DesktopBin 'MatricServer.exe.config') -Destination ($runner + '.config')
     $assemblyHash = (Get-FileHash -LiteralPath (Join-Path $DesktopBin 'MatricPro.dll') -Algorithm SHA256).Hash.ToLowerInvariant()
-    & $runner $OutputPath $MatricSourceCommit $assemblyHash
+    & $runner $OutputPath $MatricSourceCommit $assemblyHash $productVersion
     if ($LASTEXITCODE) { throw 'Catalog export failed.' }
 } finally {
     $resolved = [IO.Path]::GetFullPath($testDirectory)

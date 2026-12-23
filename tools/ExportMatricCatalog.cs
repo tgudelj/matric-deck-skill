@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Globalization;
 using System.IO;
 using System.Linq;
 using System.Reflection;
@@ -72,6 +73,15 @@ internal static class ExportMatricCatalog {
 
     /// <summary>Writes configuration templates, event compatibility and field metadata to the requested JSON file.</summary>
     private static void Main(string[] args) {
+        Version desktop;
+        if (args.Length != 4 || !Version.TryParse(args[3], out desktop) || desktop.Build < 0 || desktop.Build > 99 ||
+            desktop.ToString(3) != args[3] ||
+            string.Format(CultureInfo.InvariantCulture, "{0}{1}{2:D2}", desktop.Major, desktop.Minor, desktop.Build)
+                != EXM.MatricPro.Util.Const.CODE_VERSION.ToString(CultureInfo.InvariantCulture)) {
+            Console.Error.WriteLine("Check the Desktop product version and MatricPro.dll update code for a matching build.");
+            Environment.ExitCode = 1;
+            return;
+        }
         var controls = new JObject();
         var actions = new JObject();
         var assembly = typeof(Deck).Assembly;
@@ -105,6 +115,7 @@ internal static class ExportMatricCatalog {
         var keyMap = (IDictionary)assembly.GetType("EXM.MatricPro.Actions.ActionExec.InputSimulatorHelper").GetField("Map").GetValue(null);
         foreach (DictionaryEntry key in keyMap) keys[(string)key.Key] = Convert.ToInt64(key.Value);
         var catalog = new JObject {
+            ["matric_version"] = args[3],
             ["deck_file_version"] = EXM.MatricPro.Util.Const.DECK_FILE_VERSION,
             ["source_commit"] = args[1], ["assembly_sha256"] = args[2],
             ["controls"] = controls, ["actions"] = actions, ["key_codes"] = keys

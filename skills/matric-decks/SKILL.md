@@ -14,6 +14,8 @@ Use the user's requested application, controls, target screen/orientation, and s
 
 For a new authoring context or changed configuration, use `scripts/workflow_tool.py setup` with the relevant target and explicit discovery inputs. Its report separates checked files/data, user-confirmed prerequisites and missing setup; choose the DCS target for the DBMM/DCS-BIOS path. Read [setup, handover and revision reports](references/workflow-reports.md) for options and status meanings. Confirmations must come from actual user/setup evidence; discovery alone does not prove live integration. This check supplements the application-specific discovery, OBS design defaults and cockpit reference/design workflows below.
 
+For a new target or a version-sensitive feature, [check MATRIC Desktop](references/workflow-reports.md#check-the-matric-desktop-version) with `python scripts/matric_version.py`. Add `--installed X.Y.Z` only for a confirmed Desktop version. Use `--offline` when network access is unavailable or unwanted. Recommend an update when the user's version trails production. Flag unmet feature requirements separately and continue offline authoring. A newer catalog build alone never requires a user update.
+
 When visual style is unspecified, offer a brief optional choice before creating control artwork: "Do you have a preferred look for the controls? You can describe it, reference an existing deck, or let me use the installed control templates." Use style preferences already provided without asking again. Continue discovery while awaiting an optional preference; if the user leaves the choice open, use suitable installed templates. See [visual style preferences and reference decks](references/deck-format.md#visual-style-preferences-and-reference-decks).
 
 **Check for ready-made MATRIC Community decks before authoring a new deck.** This is a required discovery step, including when the user requests a custom build or supplies local application definitions. Search for the application, aircraft/device and requested panel or purpose, such as `F-16 ICP`, in this priority order:
@@ -35,7 +37,7 @@ For a new panel, choose the grid and controls to suit the task. For an existing 
 
 For a revision, retain the baseline and use `scripts/workflow_tool.py compare` before delivery. On appearance/layout-only requests, use `--presentation-only` and review any action, feedback, dependency, structural or unknown-field changes against the authorized scope. An existing baseline handover JSON also enables rechecking recorded input/applet fingerprints. The comparison identifies changes; it does not prove touch usability or live behavioral equivalence. See [revision comparison](references/workflow-reports.md#compare-a-revision).
 
-Keep every page within MATRIC's supported limit: integer `Cols` and `Rows` from 1 through 80, independently. Larger pages may render but are unsupported and can cause stability/performance issues; do not treat rendering or an older validator's acceptance as permission to exceed 80×80. If the requested grouping cannot fit after compact sizing, resolve the scope/layout constraint with the user rather than silently enlarging the page beyond that limit.
+The [portable validator](references/deck-format.md) accepts integer `Cols` and `Rows` from 1 through 200 independently. Respect lower limits on older targets. If the requested grouping cannot fit, revise the layout or split pages.
 
 ## Use actual MATRIC definitions
 
@@ -98,6 +100,8 @@ Use the user's workflow to prioritize the first page; discovered names identify 
 Before delivering a new or revised illustrated deck, inspect its control resources for complete labels, bezels and state displays. When suitable rendering is available, also hide its page background and check that each control remains complete. Move any missing alignment-dependent artwork onto that control; merely documenting the limitation does not fix it. Do not assume a fixed-proportion rendering mode exists in the target client.
 
 ## Calculated control feedback
+
+Use the [calculation context table](references/calculations.md) to choose the right parameters and return type for control properties, MCP arguments, HTTP requests and server variables.
 
 For variable-driven text, colors, state or artwork, read [property bindings and automatic dependencies](references/deck-format.md#property-bindings-and-automatic-dependencies). Save the calculation's function body with an explicit `return`; it receives `value, variables, resources`. A calculation can omit `VariableName` and follow the variables it reads automatically; without a selected trigger, `value` is undefined. Provide explicit missing/stale states and keep display calculations separate from actions. Declare dynamically selected files in `Config.AdditionalResources`, reference them through `resources["key"]`, and package them beside `deck2.json`; see [additional calculation resources](references/deck-format.md#additional-calculation-resources) for examples and target-build requirements. Offline validation does not execute calculations or prove live feedback.
 
@@ -187,6 +191,6 @@ Write reports, review notes and the chat summary for the person using the deck. 
 
 ## Compatibility
 
-The bundled catalog records its deck format version, source commit and assembly hash in `references/catalog.json`. For a newer MATRIC target, refresh the catalog from that build before claiming support for new fields/types. The repository maintainer can run `tools/refresh-matric-catalog.ps1 -DesktopBin <built-desktop-folder> -MatricSourceCommit <MATRIC-source-commit>` in the separate `matric-deck-skill` repository; that developer-only refresh tool is outside the distributable skill.
+The bundled `references/catalog.json` identifies the Desktop build (`matric_version`), deck format, source commit and assembly hash. Production availability and the minimum version for a feature require separate evidence. For newer fields or types, use a skill with a catalog verified against the target build. Maintainers can refresh it with `tools/refresh-matric-catalog.ps1` in the skill repository.
 
 Stream Deck plugin support remains experimental. StarDeck is a verified integration option; its [workflow](references/star-deck.md) bounds authoring and remaining checks without extending general plugin compatibility. Preserve existing opaque configurations when applicable, and use known tested examples or the verified StarDeck schemas for new bindings. DRM-protected plugins, Elgato action/profile import/export, profile switching/deep links, continuous slider mappings and touch-strip support are outside the supported Stream Deck scope. Plugin packages, credentials, custom applets, custom fonts, and machine-specific applications are not automatically made portable by a `.deck` archive.

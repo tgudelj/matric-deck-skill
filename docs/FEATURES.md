@@ -1,8 +1,10 @@
 # Features and compatibility
 
-This guide describes the published v0.7.0 skill. AI authoring instructions and detailed workflows live in [the installable skill](../skills/matric-decks/SKILL.md).
+This guide describes v0.8.0. AI authoring instructions and detailed workflows live in [the installable skill](../skills/matric-decks/SKILL.md).
 
-The development skill additionally includes the [StarDeck workflow](../skills/matric-decks/references/star-deck.md) and [native MCP authoring](../skills/matric-decks/references/mcp.md) described below; these additions have not yet been published in a new release.
+## MATRIC Desktop version checks
+
+The [version checker](../skills/matric-decks/references/workflow-reports.md#check-the-matric-desktop-version) compares a confirmed Desktop version with the public production feed or an explicitly supplied snapshot. It also checks a known feature minimum offline. The catalog can describe a development build ahead of production. Its version alone never triggers an update recommendation. The helper does not install software.
 
 ## Setup, handover and revision checks
 
@@ -29,13 +31,13 @@ Use the matric-decks skill to build an F-16C ICP panel using my installed
 DCS-BIOS definitions, with simulator feedback and a DBMM output checklist.
 ```
 
-## Native MCP authoring (development)
+## Native MCP authoring
 
 Build controls using MATRIC's configured MCP connections and discovered tool contracts. The portable helper inventories saved connection metadata without exposing credentials or calling tools, creates a synthetic teaching example, and supplies MCP checks through normal deck validation. Checks cover independent action identities, connection requirements, argument pointers, typed literals, dispatch policies, timing bounds and output-name conflicts. Full JSON Schema, calculations, authentication and live tool behavior still require the appropriate MATRIC checks. Deck handovers identify the local connection-mapping dependency. See [MCP connections and tool actions](../skills/matric-decks/references/mcp.md).
 
 The repository packager uses an explicit portable-file manifest, so unfinished or private local files are not included merely because they sit under the skill directory. Installed helpers remain standard-library Python and do not require Git, a MATRIC checkout or binaries.
 
-## Star Citizen with StarDeck (development)
+## Star Citizen with StarDeck
 
 MATRIC is verified to work with [CIG's StarDeck plugin](https://github.com/cig-oss/sc-stardeck-plugin), enabling game commands and actual-state displays such as system switches, gauges and warning lamps. The skill prefers this path for covered Star Citizen functions while honoring a user's keyboard/vJoy choice. The [authoring reference](../skills/matric-decks/references/star-deck.md) covers telemetry setup, private passphrase configuration, source-verified plugin identities/settings, a native button example and separate live acceptance checks. Plugin installation and global settings remain external dependencies.
 
@@ -76,7 +78,7 @@ Applet helpers use standard-library Python. The starter runs directly in a brows
 
 ## Compatibility
 
-The bundled catalog covers deck format 3, with 22 native control definitions and 36 action definitions from the inspected build. Page dimensions support integers from 1 through 200 on each axis. The catalog records its MATRIC source commit and assembly hash; those are compatibility provenance, not this skill's version. Structural validation does not prove application shortcuts, target devices, external integrations or appearance on every screen. Catalog metadata alone does not establish a complete workflow for every integration.
+The bundled catalog covers deck format 3, with 22 native control definitions and 36 action definitions from the inspected build. The portable validator accepts integers from 1 through 200 on each axis. The catalog records its Desktop product version, MATRIC source commit and assembly hash. Structural validation does not prove application shortcuts, target devices, external integrations or appearance on every screen. Catalog metadata alone does not establish a complete workflow for every integration.
 
 Native `MCTransparency` supports PNG or static-SVG artwork whose fully transparent areas become window holes in the Windows WPF client. It has no actions and retains its ordinary grid footprint. Other clients display the image without holes. `ImageScaling` supports stretched `fill` and proportional, top-left `contain`; unused containment space is not a hole. See [transparency controls](../skills/matric-decks/references/deck-format.md#transparency-controls) and the synthetic example for authoring and client limits.
 

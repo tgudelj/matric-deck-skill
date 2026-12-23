@@ -21,6 +21,7 @@ assets/transparency/deck2.json
 assets/transparency/frame.svg
 references/action-recipes.md
 references/application-inputs.md
+references/calculations.md
 references/catalog.json
 references/custom-applets.md
 references/dcs-bios.md
@@ -45,6 +46,7 @@ scripts/deck_tool.py
 scripts/driving_bindings.py
 scripts/game_bindings.py
 scripts/ksp_bindings.py
+scripts/matric_version.py
 scripts/mcp_tool.py
 scripts/obs_inventory.py
 scripts/obs_live.py

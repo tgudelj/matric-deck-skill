@@ -105,7 +105,8 @@ def setup_check(target="desktop", game=None, profiles=(), discover_root=None, de
         if validation["errors"]:
             raise ValueError("Bundled starter failed structural validation")
         required_files = ("SKILL.md", "LICENSE.txt", "scripts/applet_tool.py", "scripts/obs_live.py",
-                          "scripts/dcs_bios.py", "scripts/driving_bindings.py", "scripts/ksp_bindings.py")
+                          "scripts/dcs_bios.py", "scripts/driving_bindings.py", "scripts/ksp_bindings.py",
+                          "scripts/matric_version.py")
         if any(not (deck.SKILL / name).is_file() for name in required_files):
             raise ValueError("Portable skill files are missing")
         check("skill_payload", "checked", "The skill's tools, control definitions and starter deck are available.")

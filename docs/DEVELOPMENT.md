@@ -2,6 +2,16 @@
 
 Release and development entries are historical snapshots. Their version references and "unreleased" labels describe the status at the time each entry was written; see **Current state** for the current release.
 
+## Release 0.8.0 (2026-12-23)
+
+Ships the Desktop version checker, native MCP authoring, StarDeck guidance for Star Citizen, transparency controls, and calculation and resource guidance. The skill and validator now describe the same 1–200 grid range. This is the existing portable helper limit. Check the target editor separately. The packaging manifest includes the version helper and calculation reference.
+
+The checker compares a confirmed installation with the live production feed or an explicitly supplied snapshot. Only a successful live check marks the latest release as checked. An offline or failed lookup leaves production unknown. Malformed explicit inputs fail with a diagnostic. A separately verified feature minimum can still be checked offline. Setup, validation, packaging and the independent tests never contact the production feed.
+
+The catalog now records the Desktop product version alongside the deck format, commit and assembly hash. The existing build at `d252bcbe771fd2d50dd485856d90e32b75ec2097` reported 2.9.41 and update code 2941. Re-exporting the same assembly matched all definitions after accounting for three constructor-generated action IDs, which were retained in the bundled catalog. A separate live check returned 2.9.40 and correctly left a simulated 2.9.40 installation alone. These observations describe the builds at validation time. A catalog alone cannot establish production availability, a feature minimum or live compatibility.
+
+Release validation passed 151 independent Python tests, eight JavaScript tests, seven calculation example cases, skill validation and 118 local link and anchor checks. All 52 files in the portable ZIP matched the staged skill sources. The checksum, ZIP integrity, license copies and extracted offline, saved-snapshot and catalog commands passed. No MATRIC code or installation was changed. Native import, client rendering, physical devices and live integrations were outside this release check.
+
 ## Native MCP authoring integration (unreleased, 2026-12-23)
 
 Integrates the existing MCP helper, reference and synthetic tests into the portable skill. The normal deck validator now invokes MCP authoring checks, and new MCP actions receive fresh occurrence IDs rather than copying the catalog template identity. Generic property-binding validation rejects entries with neither a trigger nor a calculation. The catalog exporter now describes JSON.NET objects as arbitrary JSON maps, arrays as JSON sequences and other JSON tokens as JSON values, instead of reflecting implementation properties such as Next/Parent/Previous. Tests cover nested tool metadata/arguments, independent identities, typed contracts, policy/feedback conflicts and portable example generation/packing/handover. HTTP and generic property-binding coverage are separated from MCP-specific tests.
@@ -254,7 +264,7 @@ Added the maintainer-provided tip to start the MATRIC server with `-dev` to open
 
 ## Current state
 
-The latest published skill is **v0.7.0** (2026-11-25), including the portable setup, handover and revision helpers and their plain-language reports. The entries below retain their historical version/status context.
+The current skill release is **v0.8.0** (2026-12-23). It includes Desktop version checks, native MCP authoring, StarDeck guidance, transparency controls and the portable workflow tools. The entries below retain their historical version/status context.
 
 On 2026-11-05, a new private single-page OBS deck was authored for the user's selected MATRICDemo collection and 9–11-inch landscape tablet. Four scene buttons, microphone mute and five feedback-bound faders share a 16:10 layout, with fresh deck/control identities and unavailable-state labels. Saved collection discovery confirmed names; the live endpoint was unavailable. The delivery reuses original artwork and feedback mappings from the existing ignored local OBS exercise, with revised icon/text spacing. Staged/archive validation had no warnings; 48 offline feedback scenarios, 56 Python tests, eight Node tests and portable skill packaging passed. Approximate 16:10, 16:9 and background-hidden previews were inspected. No native import or live actions were performed; artifacts remain ignored under `.qa/obs-tablet-single`, and VERSION stays 0.4.2.
 
@@ -452,7 +462,7 @@ On Windows, obtain an explicitly identified MATRIC desktop build and a Visual St
 ./tools/refresh-matric-catalog.ps1 -DesktopBin 'C:/path/to/MATRIC/build' -MatricSourceCommit '<MATRIC source commit>'
 ```
 
-The exporter loads configuration definitions and serializes templates; it does not run actions. It records the supplied MATRIC commit and the actual `MatricPro.dll` SHA-256. If the source commit is unknown, leave it as `unknown`; do not substitute this skill repository's commit. Keep binaries outside this repository.
+The exporter loads configuration definitions and serializes templates without running actions. Use a matching `MatricServer.exe` and `MatricPro.dll`. The refresh reads the executable's three-part Desktop product version and checks it against the DLL's `Const.CODE_VERSION` using the current major/minor and two-digit build encoding. A mismatch stops the export. If the encoding changes, review the exporter and feed decoder together. The catalog records this product version, the supplied MATRIC commit and the actual `MatricPro.dll` SHA-256. If the source commit is unknown, leave it as `unknown`. Keep binaries outside this repository.
 
 Review changes to templates, properties, enum encodings, events and key codes. Run the offline tests, then check native import when the necessary build is available. The helper intentionally maps the native touchpad's legacy constructor event to `touchpad`, matching its definition/client. Opaque plugin settings and applet-defined events require their own integration evidence.
 
@@ -467,7 +477,7 @@ This compiles the small checker against the supplied build, copies dependencies 
 
 ## Release
 
-Update `VERSION`, run independent tests and relevant optional compatibility checks, then run `python tools/package_skill.py`. Review the resulting ZIP and checksum. Publish a matching `v<version>` Git tag and GitHub release with those two files. GitHub's source archive is a developer checkout; the versioned skill ZIP is the installable payload. A public repository does not automatically list a skill in a plugin directory.
+The push workflow tests and builds the package on Windows and Linux. Publishing is a separate step. Update `VERSION`, run independent tests and relevant optional compatibility checks, then run `python tools/package_skill.py`. Review the resulting ZIP and checksum. Publish a matching `v<version>` Git tag and GitHub release with those two files. GitHub's source archive is a developer checkout. The versioned skill ZIP is the installable payload. A public repository does not automatically list a skill in a plugin directory.
 
 ## README and documentation organization (unreleased)
 

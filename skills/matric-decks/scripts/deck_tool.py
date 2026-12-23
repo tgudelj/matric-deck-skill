@@ -407,7 +407,8 @@ def main():
         elif args.action:
             result = action_metadata(args.action)
         else:
-            result = {"deck_file_version": CATALOG["deck_file_version"], "controls": {k: v["description"] for k, v in CATALOG["controls"].items()},
+            result = {"matric_version": CATALOG["matric_version"], "deck_file_version": CATALOG["deck_file_version"],
+                      "controls": {k: v["description"] for k, v in CATALOG["controls"].items()},
                       "actions": {k: v["description"] for k, v in CATALOG["actions"].items()}}
         print(json.dumps(result, ensure_ascii=False, indent=2)); return
     if args.command == "new":
