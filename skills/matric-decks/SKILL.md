@@ -1,7 +1,7 @@
 ---
 name: matric-decks
 license: MIT
-description: Create, inspect, or edit MATRIC control decks and produce importable .deck packages without using the editor. Use for MATRIC layouts, action bindings, resources, custom applets, OBS, DCS-BIOS/DBMM, and simulator/game input panels (flight, space, trucking, farming and racing).
+description: Create, inspect, or edit MATRIC control decks and produce importable .deck packages without using the editor. Use for MATRIC layouts, action bindings, resources, custom applets, OBS, DCS-BIOS/DBMM, Star Citizen/StarDeck integration, and simulator/game input panels (flight, space, trucking, farming and racing).
 ---
 
 # MATRIC deck authoring
@@ -141,6 +141,10 @@ DCS-BIOS definitions and input mappings establish behavior, not appearance. When
 
 Use [cockpit layout and reference-deck lessons](references/dcs-bios.md#cockpit-layout-and-reference-decks) when adapting an existing panel or learning from a user example. Prioritize touch usability and the user's workflow; reproducing the physical cockpit layout is optional. A tablet lacks physical controls' tactile cues and is often much smaller than the cockpit panel. Group frequently used functions together even when scattered around the real cockpit, especially for vintage aircraft with limited HOTAS. On layout-only revisions, compare commands, event assignments and feedback dependencies with the baseline rather than treating structural validation as proof that behavior was preserved.
 
+## Star Citizen panels
+
+MATRIC is verified to work with the [StarDeck plugin](https://github.com/cig-oss/sc-stardeck-plugin), providing two-way Star Citizen integration: game commands and live game-state displays. For Star Citizen requests, read [StarDeck setup and authoring](references/star-deck.md) before choosing bindings. Prefer this integration for supported functions, particularly state-aware switches and instruments; honor an explicit keyboard/vJoy choice. Check the user's game build/channel, telemetry setup and compatible plugin installation, and disclose any remaining setup when authoring offline. Use verified plugin actions/settings and plugin-rendered feedback; do not infer actual state from local toggles or invent telemetry variables. Retain the [input-profile workflow](references/inputs/starcitizen.md) for user-selected keyboard/vJoy panels and functions the plugin does not cover.
+
 ## Application input discovery
 
 For decks that send keyboard or virtual-joystick input to an application, read [application input discovery and MATRIC mapping](references/application-inputs.md). Use the shared discovery/inventory interface and the relevant application-format reference listed there. Confirm the selected configuration and preserve action identifiers, contexts, alternatives, modifiers, timing, axis settings and device identities regardless of genre. Unknown mappings stay unresolved rather than inheriting remembered defaults.
@@ -177,4 +181,4 @@ Write reports, review notes and the chat summary for the person using the deck. 
 
 The bundled catalog records its deck format version, source commit and assembly hash in `references/catalog.json`. For a newer MATRIC target, refresh the catalog from that build before claiming support for new fields/types. The repository maintainer can run `tools/refresh-matric-catalog.ps1 -DesktopBin <built-desktop-folder> -MatricSourceCommit <MATRIC-source-commit>` in the separate `matric-deck-skill` repository; that developer-only refresh tool is outside the distributable skill.
 
-Stream Deck plugin support remains experimental. Preserve existing opaque configurations when applicable, and use known tested examples for new bindings. DRM-protected plugins, Elgato action/profile import/export, profile switching/deep links, continuous slider mappings and touch-strip support are outside the supported Stream Deck scope. Plugin packages, credentials, custom applets, custom fonts, and machine-specific applications are not automatically made portable by a `.deck` archive.
+Stream Deck plugin support remains experimental. StarDeck is a verified integration option; its [workflow](references/star-deck.md) bounds authoring and remaining checks without extending general plugin compatibility. Preserve existing opaque configurations when applicable, and use known tested examples or the verified StarDeck schemas for new bindings. DRM-protected plugins, Elgato action/profile import/export, profile switching/deep links, continuous slider mappings and touch-strip support are outside the supported Stream Deck scope. Plugin packages, credentials, custom applets, custom fonts, and machine-specific applications are not automatically made portable by a `.deck` archive.

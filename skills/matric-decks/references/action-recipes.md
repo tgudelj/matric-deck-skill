@@ -85,3 +85,5 @@ Evidence: read-only inspection of the target MATRIC checkout's `ActionExecHttp.c
 ## Experimental Stream Deck plugins
 
 Do not invent plugin UUIDs, action UUIDs, opaque settings, controller values or resource declarations. Reuse a tested binding supplied by the user or configure it through the plugin's inspector. Preserve opaque settings when editing an existing deck. A fresh occurrence needs its own StreamDeckInstanceId, but changing that ID without remapping plugin-owned resources is insufficient for cloning a resource-bearing action. Plugin installers and global settings are not bundled by the offline helper. Keep the currently documented compatibility exclusions.
+
+For Star Citizen, [StarDeck](star-deck.md) is a verified MATRIC integration option providing commands and actual-state displays. Its reference supplies source-verified UUIDs/settings and an offline authoring example; check them against the intended plugin version. Prefer this path for supported functions over input-only emulation. General experimental status and compatibility exclusions remain in effect, including StarDeck's Elgato profile switching and touch-strip features.

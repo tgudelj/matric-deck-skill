@@ -4,6 +4,8 @@ Discover the inputs configured in the target application, then map reviewed keyb
 
 This workflow provides input only. Native application integrations and telemetry/feedback are separate capabilities. A local control value records what MATRIC sent, not the application's actual state.
 
+For Star Citizen, consider the verified [StarDeck command and feedback integration](star-deck.md) before choosing this input-only path. Prefer it for covered functions while honoring the user's integration choice; retain profile discovery for keyboard/vJoy fallbacks.
+
 ## Select the application and configuration
 
 Confirm the application version/edition, selected installation/account/profile, keyboard layout, relevant task contexts and device correspondence. Restrict read-only discovery to the relevant settings folder. Do not choose the newest file as proof of active selection, change mappings, switch profiles, reset preferences or send inputs to discover assignments. Saved files can be stale; ask the user to save current settings through their normal workflow when necessary.
@@ -14,7 +16,7 @@ Read only the relevant format reference:
 | --- | --- | --- |
 | Microsoft Flight Simulator 2020/2024 | `msfs2020`, `msfs2024` | [Readable input XML and profile layers](inputs/msfs.md) |
 | X-Plane 11/12 | `xplane` | [Keyboard/joystick PRF files](inputs/xplane.md) |
-| Star Citizen | `starcitizen` | [Explicit XML rebinds](inputs/starcitizen.md) |
+| Star Citizen | `starcitizen` | [StarDeck integration choice and explicit XML rebinds](inputs/starcitizen.md) |
 | Elite Dangerous | `elite` | [BINDS files and section presets](inputs/elite.md) |
 | Euro Truck Simulator 2 | `ets2` | [SII mix expressions](inputs/ets2.md) |
 | Farming Simulator | `farmingsimulator` | [GIANTS inputBinding XML](inputs/farmingsimulator.md) |

@@ -1,4 +1,4 @@
 interface:
   display_name: "MATRIC Deck Authoring"
-  short_description: "Build MATRIC decks with OBS and DCS-BIOS integration"
+  short_description: "Build MATRIC decks with OBS, DCS-BIOS and StarDeck"
   default_prompt: "Use $matric-decks to create a MATRIC deck from my requirements and package it for import."

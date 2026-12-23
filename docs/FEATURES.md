@@ -2,6 +2,8 @@
 
 This guide describes the published v0.7.0 skill. AI authoring instructions and detailed workflows live in [the installable skill](../skills/matric-decks/SKILL.md).
 
+The development skill additionally includes the [StarDeck workflow](../skills/matric-decks/references/star-deck.md) described below; it has not yet been published in a new release.
+
 ## Setup, handover and revision checks
 
 The portable `workflow_tool.py` helper provides three read-only authoring commands:
@@ -26,6 +28,12 @@ The same skill supports Digital Combat Simulator panels through DCS-BIOS and DCS
 Use the matric-decks skill to build an F-16C ICP panel using my installed
 DCS-BIOS definitions, with simulator feedback and a DBMM output checklist.
 ```
+
+## Star Citizen with StarDeck (development)
+
+MATRIC is verified to work with [CIG's StarDeck plugin](https://github.com/cig-oss/sc-stardeck-plugin), enabling game commands and actual-state displays such as system switches, gauges and warning lamps. The skill prefers this path for covered Star Citizen functions while honoring a user's keyboard/vJoy choice. The [authoring reference](../skills/matric-decks/references/star-deck.md) covers telemetry setup, private passphrase configuration, source-verified plugin identities/settings, a native button example and separate live acceptance checks. Plugin installation and global settings remain external dependencies.
+
+This verified option retains the skill's general experimental Stream Deck status and exclusions. StarDeck's Elgato profile navigation/automatic switching and touch-strip features are outside this skill's supported scope. Offline validation cannot establish live game state or command availability. Input-profile discovery remains available for alternative or uncovered functions.
 
 ## Application input discovery
 
