@@ -168,21 +168,54 @@ For a native touchpad, use `new_control("MCTouchpad", ...)`: its event is `touch
 
 `FontFace: "text"` means normal text; `FontFace: "icon"` means a Material Design icon name in `Text` (for example, `mdi-microphone`). Custom FontFace values depend on fonts separately installed in MATRIC. In the inspected `deck-controls-mixin.js`, `TextSize` produces pixels as `cellSize * min(Height, Width) * TextSize / 100` when both spans are present (otherwise `cellSize * TextSize / 100`). It is relative to the control's shorter dimension, while `Padding` uses `cellSize * Padding / 100`. A 9-cell-tall square control at TextSize 10 therefore renders text at 90% of a cell, not 10%. Check the target renderer and recheck text after resizing rather than keeping a fixed size across different spans. Native alignment values include `Halign: "center"` and `Valign: "mid"`; do not substitute `middle`. Slider geometry is also percentage-based inside its control bounds.
 
-`Config.ControlBindings` is an array of `{ "PropertyPath": "...", "VariableName": "...", "Transform": "..." }`. PropertyPath is a client-state property path, not necessarily the C# configuration property name. Reuse a verified binding or inspect the relevant MATRIC client component. Transform is an optional JavaScript function body receiving `value` and `variables`; an omitted transform binds the value directly. Do not invent built-in variable names.
+## Property bindings and automatic dependencies
+
+`Config.ControlBindings` is an array of `{ "PropertyPath": "...", "VariableName": "...", "Transform": "..." }`. PropertyPath is a client-state property path, not necessarily the C# configuration property name. Reuse a verified binding or inspect the relevant MATRIC client component: `Text`, `Config.BackgroundImage`, `Config.BackgroundColor` and appropriate `state.*` paths have different purposes. Do not invent built-in variable names.
+
+Save `Transform` as a JavaScript **function body**, including an explicit `return`, rather than a full function declaration. It receives `value, variables, resources` and returns one property value. `VariableName` optionally selects a trigger variable whose current value becomes `value`; without a transform, that selected value is bound directly. With a nonempty transform, `VariableName` may be omitted or null: `value` is then undefined, and the calculation reads the variables it needs through `variables`. A binding needs a nonempty calculation or a selected trigger.
+
+This synthetic binding assumes a separately supplied JSON-object variable `device_status` with a Boolean `enabled` field:
+
+```json
+{
+  "PropertyPath": "Text",
+  "VariableName": null,
+  "Transform": "const s = variables['device_status']; return s == null || typeof s.enabled !== 'boolean' ? 'Unavailable' : s.enabled ? 'On' : 'Off';"
+}
+```
+
+On a client supporting automatic dependencies, initialization evaluates the calculation and records the top-level variable names actually read, including computed names and missing variables. Updates to any recorded name cause reevaluation; a selected trigger also remains a dependency. Conditional branches can change the recorded names after each successful evaluation. Enumerating `variables` subscribes to all variable updates. The client applies all values in a received batch before evaluating each affected binding once.
+
+Dependencies belong to client memory; do not serialize a guessed dependency list into the deck. Page, function, trigger or resource-map changes rebuild the relevant evaluation state. A calculation with no variable reads has no timer: a clock needs a deliberate time source or an applet design. Keep display transforms free of commands and variable writes; a display update must not trigger an external action.
+
+Return values synchronously and preserve their intended types. Boolean false, numeric zero, null and a missing value are different inputs; do not hide false or zero behind truthiness-based defaults. Promises and non-finite numeric results fail. A failed runtime calculation retains the last displayed value and allows other bindings to continue, so handle missing, invalid and stale data explicitly instead of relying on an exception to clear the display. Data presence alone does not establish freshness; use a verified connection/status/timestamp signal when available.
+
+Use the calculation editor's **Test**, when available, with representative typed values, missing data and expected failure cases. Check the returned type and Text/JSON views. Its bounded `console.log/info/warn/error` output provides local test diagnostics, not a runtime telemetry channel. The offline helpers check deck structure and resources without executing JavaScript; a successful calculation test does not prove native import, client rendering or an external application's behavior.
+
+The signature and dependency rules above apply to control-property bindings. Action and server-variable calculations have their own inputs, timing and effects; do not transfer their parameters or execution limits into a property transform. Automatic dependency tracking and the current Test UI were verified against the inspected client implementation; check the target client build before relying on them. Catalog/deck-format metadata alone does not prove client runtime support.
 
 ## Additional calculation resources
 
 Updated MATRIC builds support `Config.AdditionalResources` on native controls using the shared configuration base. It is a case-sensitive map of stable keys to flat deck resource filenames. Register every possible image/audio file selected by a calculation, including unavailable-state artwork. Missing/null maps behave as empty maps. Applet and iframe controls retain their separate resource systems.
 
+For example, these fields inside `Config` register all three files and select artwork without a trigger variable. The synthetic `skill_demo_muted` variable must be supplied separately; the example below does not create it.
+
 ```json
-"AdditionalResources": {
-  "unknown": "mic-unknown.svg",
-  "live": "mic-live.svg",
-  "muted": "mic-muted.svg"
+{
+  "AdditionalResources": {
+    "unknown": "mic-unknown.svg",
+    "live": "mic-live.svg",
+    "muted": "mic-muted.svg"
+  },
+  "ControlBindings": [{
+    "PropertyPath": "Config.BackgroundImage",
+    "VariableName": null,
+    "Transform": "const muted = variables['skill_demo_muted']; return resources[typeof muted !== 'boolean' ? 'unknown' : muted ? 'muted' : 'live'];"
+  }]
 }
 ```
 
-Control property bindings receive `calculateValue(value, variables, resources)`. The third argument is a read-only snapshot of the owning control's map. Return the selected filename; normal deck resource loading resolves it. For example:
+Control property bindings receive `calculateValue(value, variables, resources)`. The third argument is a read-only snapshot of the owning control's map. Return the selected filename; normal deck resource loading resolves it. For a binding with `VariableName: "skill_demo_muted"`, the equivalent function body can use the selected value:
 
 ```javascript
 if (typeof value !== "boolean") return resources["unknown"];
@@ -190,6 +223,8 @@ return value ? resources["muted"] : resources["live"];
 ```
 
 An absent key returns `undefined`; provide a suitable fallback. Existing two-argument scripts still work. Server-variable and action calculations keep their existing signatures and do not receive this control-owned map.
+
+Map keys must be nonempty and stay stable when MATRIC renames copied files. Map values must be flat deck filenames, never paths or URLs, and every declared file must sit beside `deck2.json`, even when no default image field references it. The helper checks map shape, filenames and file presence; it cannot discover every filename constructed dynamically in JavaScript. Keep the filenames in the resource map and select them through `resources[key]`.
 
 Declared files appear in the computed `FileResources` index, survive save cleanup and follow copied controls/pages. If copying encounters a same-name/different-content file, MATRIC updates map values; keys and scripts remain unchanged. Do not hard-code the filenames in binding transforms or manually populate the computed `FileResources` list as a substitute. Save As and export/import preserve declared files. Removing entries makes files eligible for cleanup only when nothing else still references them.
 

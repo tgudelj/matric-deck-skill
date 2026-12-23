@@ -97,6 +97,10 @@ Use the user's workflow to prioritize the first page; discovered names identify 
 
 Before delivering a new or revised illustrated deck, inspect its control resources for complete labels, bezels and state displays. When suitable rendering is available, also hide its page background and check that each control remains complete. Move any missing alignment-dependent artwork onto that control; merely documenting the limitation does not fix it. Do not assume a fixed-proportion rendering mode exists in the target client.
 
+## Calculated control feedback
+
+For variable-driven text, colors, state or artwork, read [property bindings and automatic dependencies](references/deck-format.md#property-bindings-and-automatic-dependencies). Save the calculation's function body with an explicit `return`; it receives `value, variables, resources`. A calculation can omit `VariableName` and follow the variables it reads automatically; without a selected trigger, `value` is undefined. Provide explicit missing/stale states and keep display calculations separate from actions. Declare dynamically selected files in `Config.AdditionalResources`, reference them through `resources["key"]`, and package them beside `deck2.json`; see [additional calculation resources](references/deck-format.md#additional-calculation-resources) for examples and target-build requirements. Offline validation does not execute calculations or prove live feedback.
+
 ## HTTP-backed controls and dashboards
 
 For HTTP-backed controls and dashboards, read [HTTP requests and calculated parameters](references/action-recipes.md#http-requests-and-calculated-parameters). MATRIC can calculate request URLs, methods, headers and bodies from server variables and event data, execute the request on the PC, and publish response variables for native controls or applets. Check this native path before proposing browser fetch or a separate companion service; verify endpoint authentication and target-build support.
